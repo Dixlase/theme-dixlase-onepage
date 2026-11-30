@@ -32,6 +32,7 @@
 
 namespace Themes\DixlaseOnePage\App\Http\Controllers\Admin\Settings;
 
+use App\Helpers\CaptchaHelper;
 use App\Http\Controllers\Admin\AdminLoggedInController;
 use App\Models\Media;
 use Illuminate\Contracts\View\View;
@@ -339,6 +340,32 @@ class AdminThemeSettingsController extends AdminLoggedInController
     }
 
     /**
+     * Declare this request a preview render, so no CAPTCHA widget is drawn.
+     *
+     * A preview is never submitted, so a widget drawn in one is never
+     * verified -- and drawing it is not free. The provider's script loads,
+     * reaches a third party, and asks for a font that core's `font-src` does
+     * not allow; the browser then posts a CSP violation report for each
+     * blocked load. The frame re-renders on every change the operator makes,
+     * so all of that is paid again each time.
+     *
+     * This replaces a `display: none` rule the preview view used to push. A
+     * widget that is hidden has already loaded, so the CSS removed the
+     * widget from sight and none of its cost.
+     *
+     * Core suppresses only the *rendering*: verification keeps asking
+     * CaptchaHelper::shouldShowCaptcha(), so a form that really submits
+     * still verifies. That is why it is opt-in from the renderer rather than
+     * inferred from the route -- some preview routes do submit. See #159 and
+     * core #1128 / #1129; it needs core 0.2.21, which `requires.dixlase`
+     * pins.
+     */
+    private function declarePreviewRender(): void
+    {
+        CaptchaHelper::markPreviewRender();
+    }
+
+    /**
      * Render the preview frame with the settings currently stored.
      *
      * This is the `src` of the preview iframe, so the first paint needs no
@@ -351,6 +378,7 @@ class AdminThemeSettingsController extends AdminLoggedInController
     public function previewFrame(): View
     {
         $this->permitAdminFraming();
+        $this->declarePreviewRender();
 
         return view('themes::admin.preview-frame', $this->previewFrameParams());
     }
@@ -375,6 +403,7 @@ class AdminThemeSettingsController extends AdminLoggedInController
     public function preview(Request $request): View
     {
         $this->permitAdminFraming();
+        $this->declarePreviewRender();
 
         $valid = Validator::make($request->all(), (new UpdateThemeSettingsRequest())->rules())->valid();
 

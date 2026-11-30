@@ -125,20 +125,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @endunless
 @endsection
 
-@push('styles')
-<style @cspNonce>
-/* CAPTCHAウィジェットを非表示 */
-.captcha-container,
-.g-recaptcha,
-.grecaptcha-badge,
-.cf-turnstile,
-#recaptcha-container,
-iframe[src*="recaptcha"],
-iframe[src*="turnstile"] {
-    display: none !important;
-}
-</style>
-@endpush
+{{-- No CAPTCHA widget is drawn in this frame, and none is hidden here either.
+
+     Hiding one with `display: none` is what this view used to do, and it
+     bought nothing: a widget that is hidden has already loaded, and loading
+     it is the expensive part -- the provider's script, a third-party round
+     trip, and a font request that core's `font-src` blocks, which the browser
+     then reports. The frame re-renders on every change the operator makes.
+
+     The controller declares the request a preview render instead
+     (AdminThemeSettingsController::declarePreviewRender()), and core's
+     `<x-captcha>` emits nothing at all. #159 --}}
 
 @push('scripts')
 <script @cspNonce>
