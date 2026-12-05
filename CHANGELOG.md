@@ -5,6 +5,28 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.1] — 2026-12-02
+
+### Upgrade notes
+
+- Requires Dixlase core 0.2.21 or later, for the render-only preview opt-in that keeps CAPTCHA out
+  of the settings preview.
+
+### Changed
+
+- The front page body chooser now sits second in the theme settings sidebar, right after
+  Appearance Mode, instead of near the bottom. It decides what the front page is, so it comes
+  before the sections that apply whichever body is chosen (#157).
+- A select, checkbox or radio in the theme settings redraws the preview at once. The settle delay
+  meant for typing is kept for text inputs only, so a choice no longer looks as though it did
+  nothing for about a second (#158).
+
+### Fixed
+
+- The settings preview no longer loads a CAPTCHA widget. It used to load and then hide one on
+  every redraw, which fetched a third-party script for nothing and filled the CSP report log while
+  the settings screen was open (#160).
+
 ## [0.6.0] — 2026-11-23
 
 ### Upgrade notes
