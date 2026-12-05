@@ -89,6 +89,36 @@ jobs:
         # Dixlase/dixlase-core#520.
         run: .github/scripts/check-manifest.sh theme.json
 
+      - name: Verify the committed assets were built from this tag's sources
+        # The manifest check above answers "do the bytes match what was signed".
+        # It cannot answer "were those bytes built from these sources", because a
+        # release that forgets to rebuild signs the previous release's assets and
+        # they match their own manifest perfectly. That failure is quiet: the
+        # HTML is complete and its byte size barely moves, so a size-based health
+        # check reports the site healthy while it renders with stale styles.
+        #
+        # `npm run build` records a digest of this repository's build inputs
+        # beside the output; this recomputes it from the tag and compares. No
+        # npm, no network, no second checkout, and no previous tag needed.
+        # Dixlase/theme-dixlase-onepage#133.
+        #
+        # This runs on `release: published`, so the release itself already
+        # exists; what a failure withholds is the ZIP, which is the only thing
+        # an operator installs. A manual `workflow_dispatch` only warns: it
+        # exists to test the packaging, and a tag cut before this check landed
+        # carries no digest to compare against.
+        run: |
+          if scripts/build-inputs-hash.sh --check; then
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "::error::The release does not carry assets built from its own sources. Rebuild, re-sign and re-tag." >&2
+            exit 1
+          fi
+
+          echo "::warning::The assets do not match this ref's sources. A release would be refused."
+
       # No build here. resources/assets/ is committed, and the manifest
       # check above has already compared its bytes against the signature,
       # so the ZIP ships exactly what was signed. Building on this runner
