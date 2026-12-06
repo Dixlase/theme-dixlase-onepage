@@ -68,6 +68,15 @@ class ThemeSettingsSeeder extends Seeder
             'hero_gradient_color_dark' => null,
             'hero_gradient_color_2_dark' => null,
             'hero_gradient_shape' => 'radial',
+            // Hero text colours (#169). 'default' keeps the theme's classes;
+            // the hex values are the theme's own colours, so switching to
+            // custom opens on what the operator already sees.
+            'hero_main_title_color_mode' => 'default',
+            'hero_main_title_color' => '#111827',
+            'hero_main_title_color_dark' => null,
+            'hero_sub_title_color_mode' => 'default',
+            'hero_sub_title_color' => '#4b5563',
+            'hero_sub_title_color_dark' => null,
 
             // Footer
             'footer_description' => 'Powered by Dixlase',

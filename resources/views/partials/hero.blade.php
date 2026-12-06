@@ -48,6 +48,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     $heroButtonSecondaryEnabled = ($themeSettings->hero_button_secondary_enabled ?? '1') === '1';
     // The translucent layer over the background image or video (#167)
     $heroBackgroundDimmed = dls_onepage_hero_background_dimmed();
+    // The operator's own colours for the title and the sub-title, or null
+    // each when the theme's colours are to stay (#169). Resolved here rather
+    // than in the text-block partial so the <style> block below and the
+    // classes on the elements cannot disagree about which mode is on.
+    $heroMainTitleColor = dls_onepage_hero_text_color('hero_main_title');
+    $heroSubTitleColor = dls_onepage_hero_text_color('hero_sub_title');
     $heroButtonSecondaryTarget = in_array($themeSettings->hero_button_secondary_target ?? '_self', ['_self', '_blank'], true)
         ? ($themeSettings->hero_button_secondary_target ?? '_self')
         : '_self';
@@ -170,6 +176,27 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         x-data="{ videoPlaying: false }"
     @endif
 >
+    {{-- The hero text colours (#169). A nonce'd <style> block rather than a
+         `style="color: …"` attribute: `style-src 'unsafe-inline'` is on its
+         way out, and each text carries two colours that have to follow the
+         `.dark` class without an Alpine binding on the element -- the same
+         reason the background fill below uses one. This block sits outside
+         the background branches because the text is coloured whether or not
+         the hero has an image, a video or a fill. In default mode nothing is
+         emitted at all. --}}
+    @if($heroMainTitleColor || $heroSubTitleColor)
+        <style @cspNonce>
+            @if($heroMainTitleColor)
+                .hero-title-custom { color: {{ $heroMainTitleColor['light'] }}; }
+                .dark .hero-title-custom { color: {{ $heroMainTitleColor['dark'] }}; }
+            @endif
+            @if($heroSubTitleColor)
+                .hero-subtitle-custom { color: {{ $heroSubTitleColor['light'] }}; }
+                .dark .hero-subtitle-custom { color: {{ $heroSubTitleColor['dark'] }}; }
+            @endif
+        </style>
+    @endif
+
     {{-- 背景動画（設定時のみ） --}}
     @if($heroVideoPath)
         <div class="absolute inset-0 z-0" x-show="videoPlaying" x-cloak>
@@ -243,6 +270,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     'heroButtonSecondaryLink' => $heroButtonSecondaryLink,
                     'heroButtonSecondaryTarget' => $heroButtonSecondaryTarget,
                     'primaryColor' => $primaryColor,
+                    'heroMainTitleColorClass' => $heroMainTitleColor ? 'hero-title-custom' : '',
+                    'heroSubTitleColorClass' => $heroSubTitleColor ? 'hero-subtitle-custom' : '',
                 ])
             </div>
             <div class="max-w-[1488px] mx-auto flex-1 min-h-0 flex items-center justify-center w-full"
@@ -267,6 +296,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     'heroButtonSecondaryLink' => $heroButtonSecondaryLink,
                     'heroButtonSecondaryTarget' => $heroButtonSecondaryTarget,
                     'primaryColor' => $primaryColor,
+                    'heroMainTitleColorClass' => $heroMainTitleColor ? 'hero-title-custom' : '',
+                    'heroSubTitleColorClass' => $heroSubTitleColor ? 'hero-subtitle-custom' : '',
                 ])
             </div>
         </div>

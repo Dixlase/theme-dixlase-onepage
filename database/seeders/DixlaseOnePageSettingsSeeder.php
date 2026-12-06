@@ -66,6 +66,11 @@ class DixlaseOnePageSettingsSeeder extends Seeder
             ['name' => 'hero_button_secondary_link', 'value' => '#features'],
             ['name' => 'hero_button_secondary_enabled', 'value' => '1'],
             ['name' => 'hero_background_dim', 'value' => '1'],
+            // Hero text colours (#169). Only the two modes are seeded: on
+            // 'default' the hex values are never read, and the settings
+            // screen opens its pickers on the theme's own colours.
+            ['name' => 'hero_main_title_color_mode', 'value' => 'default'],
+            ['name' => 'hero_sub_title_color_mode', 'value' => 'default'],
             ['name' => 'hero_button_secondary_target', 'value' => '_self'],
 
             // Footer

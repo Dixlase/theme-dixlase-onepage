@@ -677,6 +677,93 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">{{ __('themes::admin.settings.hero.gradient.help') }}</p>
     </x-admin.theme-preview-sidebar-section>
 
+    {{-- ===== Hero Text Colors ===== --}}
+    {{-- One block per text (#169). Each picks between the theme's colour and
+         the operator's own, and in custom mode takes one colour per
+         appearance mode. The dark input left empty reuses the light value --
+         the contract the gradient's dark colours above already have, so both
+         colour sections of this sidebar behave the same way.
+
+         The two button labels are deliberately absent: a button's legibility
+         is decided by its text against its own background, not against the
+         hero, so moving that colour on its own invites combinations that
+         cannot be read. It would have to carry the button background with
+         it, which is a change of its own. --}}
+    <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.hero.text_color.title')" icon="fas fa-font">
+        @php
+            $heroTextColorFields = [
+                [
+                    'label' => __('themes::admin.settings.hero.text_color.main_title'),
+                    'mode' => 'heroMainTitleColorMode',
+                    'light' => 'heroMainTitleColor',
+                    'dark' => 'heroMainTitleColorDark',
+                    'id' => 'hero_main_title_color',
+                ],
+                [
+                    'label' => __('themes::admin.settings.hero.text_color.sub_title'),
+                    'mode' => 'heroSubTitleColorMode',
+                    'light' => 'heroSubTitleColor',
+                    'dark' => 'heroSubTitleColorDark',
+                    'id' => 'hero_sub_title_color',
+                ],
+            ];
+            $heroTextColorModes = [
+                'default' => ['label' => __('themes::admin.settings.hero.text_color.mode_default'), 'icon' => 'fas fa-palette'],
+                'custom' => ['label' => __('themes::admin.settings.hero.text_color.mode_custom'), 'icon' => 'fas fa-eye-dropper'],
+            ];
+        @endphp
+
+        @foreach ($heroTextColorFields as $heroTextColorIndex => $heroTextColorField)
+            <div @class(['mt-5' => $heroTextColorIndex > 0])>
+                <div class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $heroTextColorField['label'] }}</div>
+                <div class="grid grid-cols-2 gap-2">
+                    @foreach ($heroTextColorModes as $heroTextColorValue => $heroTextColorMode)
+                        <button type="button"
+                            @click="{{ $heroTextColorField['mode'] }} = '{{ $heroTextColorValue }}'"
+                            :class="{{ $heroTextColorField['mode'] }} === '{{ $heroTextColorValue }}' ? 'border-indigo-500 ring-2 ring-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'"
+                            class="flex flex-col items-center gap-1 p-2 rounded-lg border transition-all duration-150 text-center">
+                            <i class="{{ $heroTextColorMode['icon'] }} text-gray-600 dark:text-gray-400"></i>
+                            <span class="text-[11px] font-medium text-gray-900 dark:text-gray-100 leading-tight">{{ $heroTextColorMode['label'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+
+                <div x-show="{{ $heroTextColorField['mode'] }} === 'custom'" x-cloak class="mt-3">
+                    <div class="text-[11px] text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.text_color.light') }}</div>
+                    <div class="flex items-center gap-2">
+                        <input type="color"
+                            id="{{ $heroTextColorField['id'] }}_picker"
+                            x-model="{{ $heroTextColorField['light'] }}"
+                            class="h-7 w-10 rounded border border-gray-300 dark:border-gray-500 cursor-pointer bg-transparent">
+                        <input type="text"
+                            x-model="{{ $heroTextColorField['light'] }}"
+                            pattern="^#[0-9a-fA-F]{6}$"
+                            maxlength="7"
+                            class="input-common flex-1 p-1 text-xs font-mono bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded dark:text-white">
+                    </div>
+
+                    <div class="text-[11px] text-gray-600 dark:text-gray-400 mt-2 mb-1">{{ __('themes::admin.settings.hero.text_color.dark') }}</div>
+                    <div class="flex items-center gap-2">
+                        <input type="color"
+                            id="{{ $heroTextColorField['id'] }}_dark_picker"
+                            :value="{{ $heroTextColorField['dark'] }} || {{ $heroTextColorField['light'] }}"
+                            @input="{{ $heroTextColorField['dark'] }} = $event.target.value"
+                            class="h-7 w-10 rounded border border-gray-300 dark:border-gray-500 cursor-pointer bg-transparent">
+                        <input type="text"
+                            x-model="{{ $heroTextColorField['dark'] }}"
+                            :placeholder="{{ $heroTextColorField['light'] }}"
+                            pattern="^#[0-9a-fA-F]{6}$"
+                            maxlength="7"
+                            class="input-common flex-1 p-1 text-xs font-mono bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded dark:text-white">
+                    </div>
+                </div>
+            </div>
+        @endforeach
+
+        <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-3">{{ __('themes::admin.settings.hero.text_color.dark_hint') }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">{{ __('themes::admin.settings.hero.text_color.help') }}</p>
+    </x-admin.theme-preview-sidebar-section>
+
     {{-- ===== Hero Foreground Image ===== --}}
     <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.hero.foreground_image')" icon="fas fa-image">
         <x-media.picker

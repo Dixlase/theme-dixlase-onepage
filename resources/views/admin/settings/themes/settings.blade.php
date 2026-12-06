@@ -60,6 +60,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <input type="hidden" name="hero_button_secondary_link" :value="heroButtonSecondaryLink">
         <input type="hidden" name="hero_button_secondary_enabled" :value="heroButtonSecondaryEnabled">
         <input type="hidden" name="hero_background_dim" :value="heroBackgroundDim">
+        {{-- Hero text colours (#169). The dark fields post an empty string
+             when unset, which the front resolver reads as "reuse the light
+             value" -- the same contract the gradient's dark colours have. --}}
+        <input type="hidden" name="hero_main_title_color_mode" :value="heroMainTitleColorMode">
+        <input type="hidden" name="hero_main_title_color" :value="heroMainTitleColor">
+        <input type="hidden" name="hero_main_title_color_dark" :value="heroMainTitleColorDark">
+        <input type="hidden" name="hero_sub_title_color_mode" :value="heroSubTitleColorMode">
+        <input type="hidden" name="hero_sub_title_color" :value="heroSubTitleColor">
+        <input type="hidden" name="hero_sub_title_color_dark" :value="heroSubTitleColorDark">
         <input type="hidden" name="hero_button_secondary_target" :value="heroButtonSecondaryTarget">
         <input type="hidden" name="footer_copyright" :value="footerCopyright">
         <input type="hidden" name="footer_menu_id" :value="footerMenuId">
@@ -172,6 +181,19 @@ function themeSettingsEditor() {
         heroGradientColorDark: @json(old('hero_gradient_color_dark', $settings->hero_gradient_color_dark ?? '')),
         heroGradientColor2Dark: @json(old('hero_gradient_color_2_dark', $settings->hero_gradient_color_2_dark ?? '')),
         heroGradientShape: @json(old('hero_gradient_shape', $settings->hero_gradient_shape ?? 'radial')),
+
+        // Hero text colours (#169). Mode 'default' leaves the theme's colour
+        // classes on the elements and the two hex values unread; they are
+        // held in state all the same so the operator's last shade comes back
+        // when they flip the mode. The light values open on the theme's own
+        // colours (gray-900 / gray-600), so switching to custom starts from
+        // what is already on screen rather than from black.
+        heroMainTitleColorMode: @json(old('hero_main_title_color_mode', $settings->hero_main_title_color_mode ?? 'default')),
+        heroMainTitleColor: @json(old('hero_main_title_color', $settings->hero_main_title_color ?? '#111827')),
+        heroMainTitleColorDark: @json(old('hero_main_title_color_dark', $settings->hero_main_title_color_dark ?? '')),
+        heroSubTitleColorMode: @json(old('hero_sub_title_color_mode', $settings->hero_sub_title_color_mode ?? 'default')),
+        heroSubTitleColor: @json(old('hero_sub_title_color', $settings->hero_sub_title_color ?? '#4b5563')),
+        heroSubTitleColorDark: @json(old('hero_sub_title_color_dark', $settings->hero_sub_title_color_dark ?? '')),
 
         // Footer settings
         // The `© <year>` prefix is rendered automatically at display time
