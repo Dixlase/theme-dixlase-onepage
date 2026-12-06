@@ -60,6 +60,7 @@ class ThemeSettingsSeeder extends Seeder
             'hero_button_secondary_text' => 'Learn More',
             'hero_button_secondary_link' => '#features',
             'hero_button_secondary_enabled' => '1',
+            'hero_background_dim' => '1',
             'hero_button_secondary_target' => '_self',
             'hero_gradient_mode' => 'primary',
             'hero_gradient_color' => '#3b82f6',

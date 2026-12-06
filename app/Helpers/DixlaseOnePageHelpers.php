@@ -242,6 +242,20 @@ if (! function_exists('dls_onepage_hero_enabled')) {
     }
 }
 
+if (! function_exists('dls_onepage_hero_background_dimmed')) {
+    /**
+     * Whether the hero lays its translucent layer over the background image
+     * or video (#167).
+     *
+     * On unless the setting is exactly '0', so a site that has never set it
+     * keeps the look it always had.
+     */
+    function dls_onepage_hero_background_dimmed(): bool
+    {
+        return (string) (dls_onepage_primary_setting('hero_background_dim') ?? '1') !== '0';
+    }
+}
+
 if (! function_exists('dls_onepage_hero_custom_height')) {
     /**
      * The stored custom height, clamped to the bounds above.

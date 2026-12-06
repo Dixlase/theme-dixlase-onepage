@@ -46,6 +46,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     $heroButtonSecondaryText = dls_onepage_localized_setting('hero_button_secondary_text');
     $heroButtonSecondaryLink = $themeSettings->hero_button_secondary_link ?? null;
     $heroButtonSecondaryEnabled = ($themeSettings->hero_button_secondary_enabled ?? '1') === '1';
+    // The translucent layer over the background image or video (#167)
+    $heroBackgroundDimmed = dls_onepage_hero_background_dimmed();
     $heroButtonSecondaryTarget = in_array($themeSettings->hero_button_secondary_target ?? '_self', ['_self', '_blank'], true)
         ? ($themeSettings->hero_button_secondary_target ?? '_self')
         : '_self';
@@ -179,7 +181,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             >
                 <source src="{{ asset('storage/' . $heroVideoPath) }}" type="video/mp4">
             </video>
-            <div class="absolute inset-0 bg-white/60 dark:bg-gray-950/70"></div>
+            @if($heroBackgroundDimmed)
+                <div class="absolute inset-0 bg-white/60 dark:bg-gray-950/70"></div>
+            @endif
         </div>
     @endif
 
@@ -209,7 +213,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             @if($heroVideoPath) x-show="!videoPlaying" @endif
         >
             <img src="{{ asset('storage/' . $heroBackgroundPath) }}" alt="" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-white/60 dark:bg-gray-950/70"></div>
+            @if($heroBackgroundDimmed)
+                <div class="absolute inset-0 bg-white/60 dark:bg-gray-950/70"></div>
+            @endif
         </div>
     @endif
 

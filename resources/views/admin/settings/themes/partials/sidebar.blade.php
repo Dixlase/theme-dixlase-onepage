@@ -503,6 +503,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         />
     </x-admin.theme-preview-sidebar-section>
 
+    {{-- ===== Hero Background Dimming (#167) =====
+         One switch for both the image and the video above: the layer that
+         keeps the hero text readable over them. --}}
+    <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.hero.background_dim.title')" icon="fas fa-circle-half-stroke">
+        <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox"
+                @change="heroBackgroundDim = $el.checked ? '1' : '0'"
+                :checked="heroBackgroundDim === '1'"
+                class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700">
+            <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('themes::admin.settings.hero.background_dim.label') }}</span>
+        </label>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('themes::admin.settings.hero.background_dim.help') }}</p>
+    </x-admin.theme-preview-sidebar-section>
+
     {{-- ===== Hero Background Color (shape + color mode + custom colors) =====
          Two orthogonal pickers:
            (1) Color mode — primary (auto) or custom (operator-picked)

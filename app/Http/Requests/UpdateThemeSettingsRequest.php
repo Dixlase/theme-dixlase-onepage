@@ -81,6 +81,7 @@ class UpdateThemeSettingsRequest extends FormRequest
             'hero_button_secondary_text' => 'nullable|string|max:100',
             'hero_button_secondary_link' => ['nullable', 'string', 'max:500', $this->safeLinkRule()],
             'hero_button_secondary_enabled' => 'nullable|in:0,1',
+            'hero_background_dim' => 'nullable|in:0,1',
             'hero_button_secondary_target' => 'nullable|in:_self,_blank',
 
             // Hero radial gradient (background-less hero only).
