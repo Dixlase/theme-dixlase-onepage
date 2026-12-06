@@ -5,6 +5,28 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.2] — 2026-12-07
+
+### Added
+
+- "Hero Background Dimming" in the theme settings, under the hero background video, turns the
+  translucent layer over the hero's background image or video on or off. It is on by default, so
+  existing sites keep their look (#168).
+- The hero's title and sub-title can each use the theme's colour or a colour the operator picks,
+  with separate values for light and dark mode. A dark value left empty reuses the light one (#170).
+
+### Changed
+
+- The front-end stylesheets are rebuilt for this release against core 0.3.0 and the released
+  plugins.
+
+### Development
+
+- A release now refuses committed assets that were not built from its own sources: `npm run build`
+  records a digest of the build inputs, and the release workflow recomputes it from the tag
+  (#162). The Node version used for a release is pinned in `.nvmrc`.
+- `terser` is updated to 5.51.4 (#165).
+
 ## [0.6.1] — 2026-12-02
 
 ### Upgrade notes
