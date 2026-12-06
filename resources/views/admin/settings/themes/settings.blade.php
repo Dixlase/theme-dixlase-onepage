@@ -59,6 +59,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <input type="hidden" name="hero_button_secondary_text" :value="heroButtonSecondaryText">
         <input type="hidden" name="hero_button_secondary_link" :value="heroButtonSecondaryLink">
         <input type="hidden" name="hero_button_secondary_enabled" :value="heroButtonSecondaryEnabled">
+        <input type="hidden" name="hero_background_dim" :value="heroBackgroundDim">
         <input type="hidden" name="hero_button_secondary_target" :value="heroButtonSecondaryTarget">
         <input type="hidden" name="footer_copyright" :value="footerCopyright">
         <input type="hidden" name="footer_menu_id" :value="footerMenuId">
@@ -149,6 +150,7 @@ function themeSettingsEditor() {
         heroButtonSecondaryText: @json(old('hero_button_secondary_text', $settings->hero_button_secondary_text ?? '')),
         heroButtonSecondaryLink: @json(old('hero_button_secondary_link', $settings->hero_button_secondary_link ?? '')),
         heroButtonSecondaryEnabled: @json(old('hero_button_secondary_enabled', $settings->hero_button_secondary_enabled ?? '1')),
+        heroBackgroundDim: @json(old('hero_background_dim', $settings->hero_background_dim ?? '1')),
         heroButtonSecondaryTarget: @json(old('hero_button_secondary_target', $settings->hero_button_secondary_target ?? '_self')),
 
         // Hero background fill — four independent knobs:

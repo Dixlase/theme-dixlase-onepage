@@ -65,6 +65,7 @@ class DixlaseOnePageSettingsSeeder extends Seeder
             ['name' => 'hero_button_secondary_text', 'value' => 'Learn More'],
             ['name' => 'hero_button_secondary_link', 'value' => '#features'],
             ['name' => 'hero_button_secondary_enabled', 'value' => '1'],
+            ['name' => 'hero_background_dim', 'value' => '1'],
             ['name' => 'hero_button_secondary_target', 'value' => '_self'],
 
             // Footer

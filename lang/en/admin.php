@@ -75,6 +75,11 @@ return [
             'background_video' => 'Hero Background Video',
             'background_video_help' => 'Background video for the hero area. Plays automatically (muted) on supported browsers. Falls back to image if playback is blocked.',
             'select_background_video' => 'Select Background Video',
+            'background_dim' => [
+                'title' => 'Hero Background Dimming',
+                'label' => 'Dim the background image and video',
+                'help' => 'Lays a translucent layer over the background image or video so the hero text stays readable. Turn it off to show them at their own brightness.',
+            ],
             'foreground_image' => 'Hero Foreground Image',
             'foreground_image_help' => 'Image rendered below the headline and buttons (e.g. a product or dashboard screenshot). When set, the hero text aligns to the top of the section so the image has room. Leave empty to keep the text vertically centered.',
             'select_foreground_image' => 'Select Foreground Image',
