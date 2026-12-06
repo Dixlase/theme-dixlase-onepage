@@ -256,6 +256,58 @@ if (! function_exists('dls_onepage_hero_background_dimmed')) {
     }
 }
 
+if (! function_exists('dls_onepage_hex_setting')) {
+    /**
+     * Read a theme setting that has to be a 6-digit hex colour, or null.
+     *
+     * The shape is checked on read, not only on save. A value that reaches a
+     * stylesheet cannot be trusted to the form that normally writes it: the
+     * row may have been written by hand, by a seeder, or by a release that
+     * predates the validation rule.
+     */
+    function dls_onepage_hex_setting(string $key): ?string
+    {
+        $value = (string) dls_onepage_primary_setting($key);
+
+        return preg_match('/^#[0-9a-fA-F]{6}$/', $value) === 1 ? $value : null;
+    }
+}
+
+if (! function_exists('dls_onepage_hero_text_color')) {
+    /**
+     * The colours the operator chose for one of the hero texts, or null when
+     * the theme's own colour classes are to stay (#169).
+     *
+     * `$setting` is the text's setting prefix -- 'hero_main_title' or
+     * 'hero_sub_title'. The return is
+     * `['light' => '#rrggbb', 'dark' => '#rrggbb']`, the dark value falling
+     * back to the light one when it was left empty, which is the rule the
+     * hero gradient's dark colour already follows.
+     *
+     * Null whenever the mode is not exactly 'custom' or the light value is
+     * not a hex colour, so the default is what a site gets from anything
+     * unexpected -- and what every site that has never touched these keys
+     * gets, byte for byte.
+     */
+    function dls_onepage_hero_text_color(string $setting): ?array
+    {
+        if ((string) dls_onepage_primary_setting($setting.'_color_mode') !== 'custom') {
+            return null;
+        }
+
+        $light = dls_onepage_hex_setting($setting.'_color');
+
+        if ($light === null) {
+            return null;
+        }
+
+        return [
+            'light' => $light,
+            'dark' => dls_onepage_hex_setting($setting.'_color_dark') ?? $light,
+        ];
+    }
+}
+
 if (! function_exists('dls_onepage_hero_custom_height')) {
     /**
      * The stored custom height, clamped to the bounds above.

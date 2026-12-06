@@ -87,6 +87,17 @@ return [
             'main_title_label' => 'Main Title',
             'main_title' => 'Main Title',
             'main_title_help' => 'Hero area main heading',
+            'text_color' => [
+                'title' => 'Hero Text Color',
+                'main_title' => 'Main title',
+                'sub_title' => 'Sub title',
+                'mode_default' => 'Theme color',
+                'mode_custom' => 'Custom color',
+                'light' => 'Light',
+                'dark' => 'Dark',
+                'dark_hint' => 'Leave the dark colour empty to reuse the light one.',
+                'help' => 'Colour of the hero title and sub title. Theme color keeps the colours the theme ships with. The button labels are not covered: their legibility depends on the button background, so they keep the theme\'s colours.',
+            ],
             'gradient' => [
                 'title' => 'Hero Background Color',
                 'help' => 'Background fill behind the hero text. Shown only when neither a hero background image nor a background video is set (both win over this fill). With Primary color the second gradient stop auto-matches the page body colour (light / dark) so the hero blends seamlessly.',

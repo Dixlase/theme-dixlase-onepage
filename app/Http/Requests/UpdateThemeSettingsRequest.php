@@ -101,6 +101,17 @@ class UpdateThemeSettingsRequest extends FormRequest
             // etc. later without opening the string.
             'hero_gradient_shape' => 'nullable|in:radial,linear-vertical,solid',
 
+            // Hero text colours (#169). One mode per text, and a colour per
+            // appearance mode; the dark one empty means "reuse the light
+            // one", as with the gradient above. The same narrow hex regex,
+            // for the same reason: these land in a <style> block.
+            'hero_main_title_color_mode' => 'nullable|in:default,custom',
+            'hero_main_title_color' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/',
+            'hero_main_title_color_dark' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/',
+            'hero_sub_title_color_mode' => 'nullable|in:default,custom',
+            'hero_sub_title_color' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/',
+            'hero_sub_title_color_dark' => 'nullable|regex:/^#[0-9a-fA-F]{6}$/',
+
             // Footer
             'footer_copyright' => 'nullable|string|max:500',
 

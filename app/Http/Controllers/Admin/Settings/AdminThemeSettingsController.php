@@ -74,6 +74,12 @@ class AdminThemeSettingsController extends AdminLoggedInController
             'hero_gradient_color_dark',
             'hero_gradient_color_2_dark',
             'hero_gradient_shape',
+            'hero_main_title_color_mode',
+            'hero_main_title_color',
+            'hero_main_title_color_dark',
+            'hero_sub_title_color_mode',
+            'hero_sub_title_color',
+            'hero_sub_title_color_dark',
             'footer_links',
             'footer_copyright',
             'footer_sns_instagram',
@@ -138,6 +144,17 @@ class AdminThemeSettingsController extends AdminLoggedInController
             'hero_gradient_color_dark' => null,
             'hero_gradient_color_2_dark' => null,
             'hero_gradient_shape' => 'radial',
+            // Hero text colours (#169). 'default' keeps the theme's own
+            // classes, so the two hex values are only read in 'custom'.
+            // They carry the theme's current colours as their starting
+            // point, so switching to custom opens on the colour the
+            // operator is already looking at rather than on black.
+            'hero_main_title_color_mode' => 'default',
+            'hero_main_title_color' => '#111827',
+            'hero_main_title_color_dark' => null,
+            'hero_sub_title_color_mode' => 'default',
+            'hero_sub_title_color' => '#4b5563',
+            'hero_sub_title_color_dark' => null,
             'footer_links' => '[]',
             // `© <year>` is auto-rendered (current year) at display time;
             // only the editable suffix is persisted. `and Dixlase

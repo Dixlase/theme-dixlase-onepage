@@ -11,13 +11,18 @@
      glyphs across wrapped lines so the visible break falls at a
      punctuation pause (e.g. ja: "、" "。") rather than mid-phrase
      greedy wrapping. --}}
-<h1 class="font-heading-hero text-2xl md:text-6xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight text-gray-900 dark:text-white whitespace-pre-line"
+{{-- The colour classes are the theme's own unless the operator chose
+     colours of their own, in which case the parent hands down a class it
+     defines in a nonce'd <style> block and the Tailwind colour utilities
+     are left off entirely -- so nothing competes for the declaration, and
+     a site in default mode renders exactly the markup it always did (#169). --}}
+<h1 class="font-heading-hero text-2xl md:text-6xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight {{ ($heroMainTitleColorClass ?? '') ?: 'text-gray-900 dark:text-white' }} whitespace-pre-line"
     style="text-wrap: balance;">
     {{ $heroMainTitle }}
 </h1>
 
 @if($heroSubTitle)
-    <p class="text-base md:text-lg text-gray-600 dark:text-gray-300 mb-6 md:mb-8 max-w-2xl mx-auto whitespace-pre-line"
+    <p class="text-base md:text-lg {{ ($heroSubTitleColorClass ?? '') ?: 'text-gray-600 dark:text-gray-300' }} mb-6 md:mb-8 max-w-2xl mx-auto whitespace-pre-line"
        style="text-wrap: balance;">
         {{ $heroSubTitle }}
     </p>
