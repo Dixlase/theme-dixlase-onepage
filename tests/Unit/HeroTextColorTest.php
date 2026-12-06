@@ -210,6 +210,11 @@ class HeroTextColorTest extends TestCase
             dirname(__DIR__, 2).'/resources/views/partials/hero.blade.php'
         );
 
+        // The comments are stripped first: the one above the block quotes the
+        // attribute form the block exists to avoid, and an assertion that
+        // cannot tell prose from markup would read that as the defect.
+        $markup = (string) preg_replace('/\{\{--.*?--\}\}/s', '', $hero);
+
         $this->assertStringContainsString('<style @cspNonce>', $hero);
         $this->assertStringContainsString(
             ".dark .hero-title-custom { color: {{ \$heroMainTitleColor['dark'] }}; }",
@@ -218,7 +223,7 @@ class HeroTextColorTest extends TestCase
         );
         $this->assertStringNotContainsString(
             'style="color:',
-            $hero,
+            $markup,
             'style-src \'unsafe-inline\' is on its way out, so no colour goes in a style attribute.'
         );
     }
