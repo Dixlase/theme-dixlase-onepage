@@ -173,7 +173,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 <section class="relative {{ $heroHeight }} flex flex-col {{ $heroVerticalAlign }} overflow-hidden bg-gray-100 dark:bg-gray-950"
     @if($heroSectionStyle) style="{{ $heroSectionStyle }}" @endif
     @if($heroVideoPath)
-        x-data="{ videoPlaying: false }"
+        x-data="heroVideo"
     @endif
 >
     {{-- The hero text colours (#169). A nonce'd <style> block rather than a
@@ -204,7 +204,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 class="w-full h-full object-cover"
                 autoplay muted loop playsinline
                 x-ref="heroVideo"
-                x-init="$refs.heroVideo.play().then(() => { videoPlaying = true }).catch(() => {})"
+                x-init="play()"
             >
                 <source src="{{ asset('storage/' . $heroVideoPath) }}" type="video/mp4">
             </video>

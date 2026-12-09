@@ -249,6 +249,164 @@ document.addEventListener('alpine:init', () => {
 });
 
 /**
+ * Delay before a desktop dropdown closes once the pointer leaves it, so a
+ * pointer that crosses the gap between trigger and panel does not close it.
+ */
+const DROPDOWN_CLOSE_DELAY = 150;
+
+/**
+ * Space kept between a dropdown panel and the edge of the viewport, in pixels.
+ */
+const DROPDOWN_EDGE_MARGIN = 8;
+
+/**
+ * Room reserved around the desktop navigation before the header falls back to
+ * the hamburger menu, in pixels.
+ */
+const HEADER_NAV_PADDING = 64;
+
+/**
+ * Components for the strict Alpine build (#166).
+ *
+ * The `@alpinejs/csp` build resolves a name only in Alpine's own scope and
+ * parses no methods or arrow functions inside an `x-data` literal, so each
+ * component is registered here and referenced by name from the markup.
+ * Registered on `alpine:init` for the same reason as `backToTop` above.
+ */
+document.addEventListener('alpine:init', () => {
+    // `x-data="appearanceTheme('0', false)"` on <html>. The window factory
+    // stays for anything else that calls it.
+    window.Alpine.data('appearanceTheme', (defaultValue, toggleEnabled = false) =>
+        window.appearanceTheme(defaultValue, toggleEnabled));
+
+    // The site header: the mobile menu, and the switch to the hamburger
+    // when the desktop navigation does not fit.
+    window.Alpine.data('siteHeader', () => ({
+        mobileMenuOpen: false,
+        forceHamburger: false,
+        resizeObserver: null,
+        debounceTimer: null,
+
+        init() {
+            this.$nextTick(() => {
+                const nav = this.$refs.desktopNav;
+                const container = this.$refs.navContainer;
+                if (!nav || !container) return;
+                this.checkOverflow(nav, container);
+                this.resizeObserver = new ResizeObserver(() => {
+                    clearTimeout(this.debounceTimer);
+                    this.debounceTimer = setTimeout(() => {
+                        this.checkOverflow(nav, container);
+                    }, 100);
+                });
+                this.resizeObserver.observe(container);
+            });
+        },
+
+        checkOverflow(nav, container) {
+            const wasHidden = nav.offsetParent === null;
+            if (wasHidden) {
+                nav.style.position = 'absolute';
+                nav.style.visibility = 'hidden';
+                nav.style.display = 'flex';
+            }
+            const logo = this.$refs.logo;
+            const extras = this.$refs.navExtras;
+            const logoWidth = logo ? logo.offsetWidth : 0;
+            const extrasWidth = extras ? extras.offsetWidth : 0;
+            const available = container.offsetWidth - logoWidth - extrasWidth - HEADER_NAV_PADDING;
+            this.forceHamburger = nav.scrollWidth > available;
+            if (wasHidden) {
+                nav.style.position = '';
+                nav.style.visibility = '';
+                nav.style.display = '';
+            }
+        },
+
+        destroy() {
+            if (this.resizeObserver) this.resizeObserver.disconnect();
+            clearTimeout(this.debounceTimer);
+        },
+    }));
+
+    // One desktop dropdown: opens on hover or focus, closes a moment after
+    // the pointer leaves, and keeps its panel inside the viewport.
+    window.Alpine.data('headerDropdown', () => ({
+        open: false,
+        timer: null,
+
+        init() {
+            this.$watch('open', (value) => {
+                if (value) this.$nextTick(() => this.fitPanel());
+            });
+        },
+
+        show() {
+            clearTimeout(this.timer);
+            this.open = true;
+        },
+
+        hideSoon() {
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => {
+                this.open = false;
+            }, DROPDOWN_CLOSE_DELAY);
+        },
+
+        hide() {
+            this.open = false;
+        },
+
+        toggle() {
+            this.open = ! this.open;
+        },
+
+        // Keyboard users tabbing out of the panel close it.
+        hideIfFocusLeft() {
+            const panel = this.$refs.panel;
+            if (panel && !panel.contains(document.activeElement)) this.open = false;
+        },
+
+        refit() {
+            if (this.open) this.fitPanel();
+        },
+
+        fitPanel() {
+            const panel = this.$refs.panel;
+            if (!panel) return;
+            // Default: aligned to the right edge of the trigger.
+            panel.style.right = '0';
+            panel.style.left = 'auto';
+            const rect = panel.getBoundingClientRect();
+            const viewportWidth = window.innerWidth;
+            if (rect.left < DROPDOWN_EDGE_MARGIN) {
+                // Overflows on the left: a negative right offset moves it right.
+                panel.style.right = `${-(DROPDOWN_EDGE_MARGIN - rect.left)}px`;
+            } else if (rect.right > viewportWidth - DROPDOWN_EDGE_MARGIN) {
+                // Overflows on the right: a positive right offset moves it left.
+                panel.style.right = `${rect.right - (viewportWidth - DROPDOWN_EDGE_MARGIN)}px`;
+            }
+        },
+    }));
+
+    // The hero's background video: shown only once playback has started,
+    // so a browser that refuses autoplay keeps the still background.
+    window.Alpine.data('heroVideo', () => ({
+        videoPlaying: false,
+
+        play() {
+            const video = this.$refs.heroVideo;
+            if (!video) return;
+            video.play()
+                .then(() => {
+                    this.videoPlaying = true;
+                })
+                .catch(() => {});
+        },
+    }));
+});
+
+/**
  * 外部リンクに target="_blank" を自動追加
  */
 function initExternalLinks() {

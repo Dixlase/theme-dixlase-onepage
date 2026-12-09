@@ -51,52 +51,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @endphp
 
 <header
-    x-data="{
-        mobileMenuOpen: false,
-        forceHamburger: false,
-        _resizeObserver: null,
-        _debounceTimer: null,
-        initObserver() {
-            this.$nextTick(() => {
-                const nav = this.$refs.desktopNav;
-                const container = this.$refs.navContainer;
-                if (!nav || !container) return;
-                this.checkOverflow(nav, container);
-                this._resizeObserver = new ResizeObserver(() => {
-                    clearTimeout(this._debounceTimer);
-                    this._debounceTimer = setTimeout(() => {
-                        this.checkOverflow(nav, container);
-                    }, 100);
-                });
-                this._resizeObserver.observe(container);
-            });
-        },
-        checkOverflow(nav, container) {
-            const wasHidden = nav.offsetParent === null;
-            if (wasHidden) {
-                nav.style.position = 'absolute';
-                nav.style.visibility = 'hidden';
-                nav.style.display = 'flex';
-            }
-            const logo = this.$refs.logo;
-            const extras = this.$refs.navExtras;
-            const logoWidth = logo ? logo.offsetWidth : 0;
-            const extrasWidth = extras ? extras.offsetWidth : 0;
-            const padding = 64;
-            const available = container.offsetWidth - logoWidth - extrasWidth - padding;
-            this.forceHamburger = nav.scrollWidth > available;
-            if (wasHidden) {
-                nav.style.position = '';
-                nav.style.visibility = '';
-                nav.style.display = '';
-            }
-        },
-        destroy() {
-            if (this._resizeObserver) this._resizeObserver.disconnect();
-            clearTimeout(this._debounceTimer);
-        }
-    }"
-    x-init="initObserver()"
+    x-data="siteHeader"
     class="fixed h-14 items-center w-full z-50 transition-all duration-300 bg-white/50 dark:bg-gray-900/50 backdrop-blur-md shadow-lg dark:shadow-gray-700/10"
     style="top: var(--front-banner-stack-height, {{ $stackHeightFallback }})"
 >
@@ -170,38 +125,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         @endphp
                         <div
                             class="relative"
-                            x-data="{
-                                open: false,
-                                timer: null,
-                                init() {
-                                    this.$watch('open', (val) => {
-                                        if (val) this.$nextTick(() => this.fitPanel());
-                                    });
-                                },
-                                fitPanel() {
-                                    const panel = this.$refs.panel;
-                                    if (!panel) return;
-                                    // 既定: 右揃え
-                                    panel.style.right = '0';
-                                    panel.style.left = 'auto';
-                                    const rect = panel.getBoundingClientRect();
-                                    const vw = window.innerWidth;
-                                    const m = 8;
-                                    if (rect.left < m) {
-                                        // 左にはみ出している → 右オフセットを負にして右へずらす
-                                        const shift = m - rect.left;
-                                        panel.style.right = `${-shift}px`;
-                                    } else if (rect.right > vw - m) {
-                                        // 右にはみ出している → 右オフセットを正にして左へずらす
-                                        const shift = rect.right - (vw - m);
-                                        panel.style.right = `${shift}px`;
-                                    }
-                                }
-                            }"
-                            @mouseenter="clearTimeout(timer); open = true"
-                            @mouseleave="timer = setTimeout(() => open = false, 150)"
-                            @keydown.escape.prevent="open = false"
-                            @resize.window.debounce.150ms="if (open) fitPanel()"
+                            x-data="headerDropdown"
+                            @mouseenter="show()"
+                            @mouseleave="hideSoon()"
+                            @keydown.escape.prevent="hide()"
+                            @resize.window.debounce.150ms="refit()"
                         >
                             @if($isMenuGroup)
                                 {{-- メニューグループ: URLなし、ボタンとして表示 --}}
@@ -211,7 +139,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     :aria-expanded="open"
                                     aria-haspopup="true"
                                     @click="open = !open"
-                                    @focusin="clearTimeout(timer); open = true"
+                                    @focusin="show()"
                                 >
                                     @if(! empty($item['icon_class']))
                                         <i class="{{ $item['icon_class'] }} mr-2"></i>
@@ -229,7 +157,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     class="flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
                                     :aria-expanded="open"
                                     aria-haspopup="true"
-                                    @focusin="clearTimeout(timer); open = true"
+                                    @focusin="show()"
                                 >
                                     @if(! empty($item['icon_class']))
                                         <i class="{{ $item['icon_class'] }} mr-2"></i>
@@ -255,7 +183,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                 role="menu"
                                 x-cloak
                                 @click.outside="open = false"
-                                @focusout.debounce.150ms="if (!$el.contains(document.activeElement)) open = false"
+                                @focusout.debounce.150ms="hideIfFocusLeft()"
                             >
                                 <div class="columns-1 {{ $columnsClass }} gap-x-6 p-4">
                                     @foreach($item['children'] as $child)
