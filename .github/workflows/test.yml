@@ -1,7 +1,22 @@
 name: Test
 
 on:
+  # `push` carries the same branch filter as `pull_request` on purpose. Left
+  # unfiltered, a branch with a pull request open matched both triggers and
+  # the whole matrix ran twice for every push -- same commit, same jobs, same
+  # result, and each check listed twice on the pull request. The gate is the
+  # pull request's own run, since both `next` and `main` require the
+  # `PHPUnit Tests` check, so the `push` run added nothing a pull request did
+  # not already have. #171.
+  #
+  # The two long-lived branches keep their own run, which is what covers the
+  # release push to `main` and a merge landing on `next`. The trade is that a
+  # branch pushed before its pull request exists gets no run: CI starts when
+  # the pull request is opened, and nothing reaches `next` without one.
   push:
+    branches:
+      - next
+      - main
   pull_request:
     branches:
       - next
