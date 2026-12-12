@@ -73,14 +73,18 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
          them, which is worth raising against core.
 
          Width comes from the wrapper this sits in, and the scale is a
-         transform on that wrapper, so this is the unscaled device height. --}}
-    <iframe id="dls-theme-preview-frame"
-            name="dls-theme-preview-frame"
-            src="{{ route('admin.settings.themes.settings.preview-frame') }}"
-            class="w-full block border-0"
-            :style="'height: ' + (previewDevice === 'mobile' ? 667 : previewDevice === 'tablet' ? 1024 : 900) + 'px; background: transparent;'"
-            sandbox="allow-scripts allow-same-origin allow-forms"
-            title="{{ __('themes::admin.settings.editor.preview_title') }}"></iframe>
+         transform on that wrapper, so this is the unscaled device height.
+
+         The height is bound on a div around the frame, not on the frame:
+         the strict Alpine build refuses any directive on an iframe (#177). --}}
+    <div :style="previewFrameStyle()">
+        <iframe id="dls-theme-preview-frame"
+                name="dls-theme-preview-frame"
+                src="{{ route('admin.settings.themes.settings.preview-frame') }}"
+                class="w-full h-full block border-0 bg-transparent"
+                sandbox="allow-scripts allow-same-origin allow-forms"
+                title="{{ __('themes::admin.settings.editor.preview_title') }}"></iframe>
+    </div>
 </x-admin.theme-preview-container>
 
 <script @cspNonce>
