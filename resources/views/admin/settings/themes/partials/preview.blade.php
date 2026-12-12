@@ -129,6 +129,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     var seen = rendered;
     var settledAt = 0;
 
+    // The form of the last render, removed at the next one.
+    var lastCarrier = null;
+
     function render() {
         var data;
         try {
@@ -158,9 +161,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             carrier.appendChild(input);
         });
 
+        // The form stays in the document until the next render. Submitting
+        // is a navigation planned for later, and Chrome cancels it if the
+        // form is gone by then ("the form is not connected", #182).
+        if (lastCarrier && lastCarrier.parentNode) {
+            lastCarrier.parentNode.removeChild(lastCarrier);
+        }
         document.body.appendChild(carrier);
         carrier.submit();
-        document.body.removeChild(carrier);
+        lastCarrier = carrier;
     }
 
     window.setInterval(function () {
