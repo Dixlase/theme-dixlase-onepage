@@ -43,7 +43,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     lang="{{ str_replace('_', '-', app()->getLocale()) }}"
     class="scroll-smooth"
     x-data="appearanceTheme('{{ $themeSettings->appearance_mode ?? '0' }}', {{ $appearanceSwitchable ? 'true' : 'false' }})"
-    :class="{ 'dark': isDark, 'light': !isDark }"
+    :class="rootClasses()"
 >
 <head>
     @include('themes::partials.appearance-mode-script', ['honourStoredChoice' => $appearanceSwitchable])
