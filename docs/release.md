@@ -15,22 +15,41 @@ the site healthy while it shows the previous release's styles.
 
 ## Rebuild every time, unconditionally
 
+The stylesheet sees plugin views only through core's plugin-source aggregate,
+`resources/src/common/css/dixlase-tailwind-plugin-sources.css` in the core
+checkout the theme sits in. Regenerate it from **every plugin on disk** first.
+Without `--from-disk` it describes only the plugins one site has enabled, and
+the committed CSS would lack the utilities of every plugin that site has not
+turned on.
+
 ```bash
+# In the core checkout (inside its container), with every plugin the release
+# should support present under plugins/
+php artisan dls:tailwind:regenerate-plugin-sources --from-disk
+
+# In the theme
 nvm use                 # the version in .nvmrc
 rm -rf node_modules resources/assets
 npm ci
-npm run build
+npm run build:release
 ```
+
+`npm run build:release` is `npm run build` behind a stricter check: it stops
+when the aggregate is missing, was not generated with `--from-disk`, lists no
+plugin, or comes from a core that still scans plugin admin views (this
+stylesheet is the front one; admin screens are styled by core). An ordinary
+`npm run build` only warns about those, because on a working site the enabled
+plugins are what its own build should see.
 
 Then bump the version, write the changelog, **sign**, commit, and create the
 annotated tag. Signing stays last: the manifest covers the version files, the
 changelog and the built assets, so a signature made earlier invalidates itself.
 
 **Unconditionally, not "when the sources changed".** The condition cannot be
-evaluated from this repository. The stylesheet's `@source` list also scans the
-core's view components and several plugins' views, at whatever revision happens
-to sit next to the theme, so a class can appear in the output with nothing in
-this repository having moved. Neither this repository nor the person cutting the
+evaluated from this repository. The stylesheet also scans the core's view
+components and, through the aggregate, every plugin's views, at whatever
+revision happens to sit next to the theme, so a class can appear in the output
+with nothing in this repository having moved. Neither this repository nor the person cutting the
 release can see that.
 
 Rebuilding when nothing changed costs nothing. The output filenames are content
