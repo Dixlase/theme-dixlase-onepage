@@ -21,7 +21,16 @@
  * Does NOT implement full POSIX glob semantics — if a new pattern shape
  * is added to tailwind.css, extend `expandSource()` below.
  *
- * Run: `node scripts/check-tailwind-sources.mjs`
+ * It also reads core's plugin-source aggregate, the partial tailwind.css
+ * imports, which is how the stylesheet sees plugin views. A release build
+ * (`--release`, run by `npm run build:release`) refuses an aggregate that
+ * was not regenerated from every plugin on disk, lists no plugin, or comes
+ * from a core that does not leave plugin admin views out — the committed
+ * assets would otherwise depend on whichever plugins one site has enabled.
+ * An ordinary build only warns: on a working site the aggregate describes
+ * that site's enabled plugins, which is what its own build should see.
+ *
+ * Run: `node scripts/check-tailwind-sources.mjs [--release]`
  * Auto-runs via the `prebuild` npm script before `npm run build`.
  */
 
@@ -39,24 +48,26 @@ const SKIP_DIR_NAMES = new Set(['node_modules', 'vendor', '.git', 'storage']);
 
 // Sources that are legitimately absent depending on where the build runs.
 //
-// Plugins are optional: an operator installs the ones they want, and the
-// core release build (`.github/workflows/release.yml`) runs `npm run build`
-// in a tree that contains the theme but no plugins at all. Treating those
-// as hard failures made the theme unbuildable outside a full development
-// checkout — a release build fails on ten paths that are *supposed* to be
-// missing there.
-//
-// A missing plugin still costs something: utilities used only in that
-// plugin's views will not be in the emitted CSS. That is reported as a
-// warning so it stays visible, rather than silently passing.
 // storage/ holds runtime content the site writes after installation (the
 // front page's editable HTML). A clean checkout has never had a request
 // served, so the directory does not exist yet — absent is the normal
 // state at build time, not a broken path.
+//
+// Plugin views are not listed here: tailwind.css names no plugin, and
+// reaches them through core's aggregate instead (see checkAggregate()).
 const OPTIONAL_SOURCE_PATTERNS = [
-    /(^|\/)plugins\//,
     /(^|\/)storage\//,
 ];
+
+const RELEASE = process.argv.includes('--release');
+
+// The partial tailwind.css imports, and the markers core writes into its
+// header. `DISK_MARKER` is the line `--from-disk` produces;
+// `ADMIN_EXCLUDED_MARKER` appears from the core release that leaves
+// plugin admin views out (Dixlase/dixlase-core#1189).
+const AGGREGATE_FILE = 'dixlase-tailwind-plugin-sources.css';
+const DISK_MARKER = 'every plugin on disk';
+const ADMIN_EXCLUDED_MARKER = 'resources/views/admin is excluded';
 
 function isOptionalSource(src) {
     return OPTIONAL_SOURCE_PATTERNS.some((re) => re.test(src));
@@ -195,6 +206,54 @@ function expandSource(source, cssDir) {
     return { resolved: absPath, exists: true, matches: count };
 }
 
+/**
+ * Check core's plugin-source aggregate. Returns the number of errors;
+ * problems are errors in a release build and warnings otherwise.
+ */
+function checkAggregate(css, cssDir) {
+    const importMatch = css.match(new RegExp(`@import\\s+["']([^"']*${AGGREGATE_FILE.replace(/[.-]/g, '\\$&')})["']`));
+    if (!importMatch) {
+        console.error(`✗ tailwind.css does not @import ${AGGREGATE_FILE}; plugin views would not be scanned.`);
+        return 1;
+    }
+
+    const path = resolve(cssDir, importMatch[1]);
+    console.log(`Plugin sources (${RELEASE ? 'release build' : 'build'}): ${relative(THEME_ROOT, path)}`);
+    if (!existsSync(path)) {
+        console.error('  ✗ the aggregate does not exist. In the core checkout, run');
+        console.error('    php artisan dls:tailwind:regenerate-plugin-sources --from-disk');
+        return 1;
+    }
+
+    const text = readFileSync(path, 'utf8');
+    const plugins = (text.match(/^\/\* [a-z0-9_-]+ \*\/$/gm) || []).length;
+    const scanned = (text.match(/^@source "/gm) || []).length;
+    const excluded = (text.match(/^@source not "/gm) || []).length;
+    console.log(`  ${plugins} plugin(s), ${scanned} scanned path(s), ${excluded} excluded admin view director${excluded === 1 ? 'y' : 'ies'}`);
+
+    const problems = [];
+    if (!text.includes(DISK_MARKER)) {
+        problems.push('it was generated from the plugins enabled on one site, not from every plugin on disk');
+    }
+    if (!text.includes(ADMIN_EXCLUDED_MARKER)) {
+        problems.push('core predates Dixlase/dixlase-core#1189 and keeps plugin admin views in the scan');
+    }
+    if (plugins === 0) {
+        problems.push('it lists no plugin');
+    }
+
+    for (const problem of problems) {
+        console.log(`  ${RELEASE ? '✗' : '⚠'} ${problem}`);
+    }
+    if (problems.length > 0) {
+        console.log('    Regenerate it in the core checkout before a release build:');
+        console.log('    php artisan dls:tailwind:regenerate-plugin-sources --from-disk');
+    }
+    console.log('');
+
+    return RELEASE ? problems.length : 0;
+}
+
 function main() {
     if (!existsSync(CSS_ENTRY)) {
         console.error(`✗ tailwind entry CSS not found: ${CSS_ENTRY}`);
@@ -247,6 +306,8 @@ function main() {
         }
     }
     console.log('');
+    const aggregateErrors = checkAggregate(css, cssDir);
+
     if (errors > 0) {
         console.error(`✗ ${errors} @source directive(s) point to non-existent paths.`);
         console.error('  Tailwind v4 will silently skip these; utilities used only in those');
@@ -254,11 +315,14 @@ function main() {
         console.error('  path or remove the directive.');
         process.exit(1);
     }
+    if (aggregateErrors > 0) {
+        console.error(`✗ the plugin-source aggregate is not fit for a release build (${aggregateErrors} problem(s) above).`);
+        process.exit(1);
+    }
     if (optional > 0) {
         console.log(`– ${optional} optional @source directive(s) are absent from this tree.`);
-        console.log('  Expected when building outside a full development checkout (the core');
-        console.log('  release build has no plugins/). Utilities used only in those views are');
-        console.log('  not in the emitted CSS — install the plugin and rebuild if you need them.');
+        console.log('  Expected on a checkout that has never served a request. Utilities used');
+        console.log('  only there are not in the emitted CSS.');
     }
     if (warnings > 0) {
         console.log(`⚠ ${warnings} @source directive(s) matched zero files but the path exists — review whether they are still needed.`);

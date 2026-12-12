@@ -23,24 +23,11 @@
 # `deploy.yml` (server-side SSH push) is a separate concern and is
 # intentionally left untouched.
 #
-# ┌─── Cross-repo context ───────────────────────────────────────┐
-# │ The theme's `tailwind.css` `@import`s core's                  │
-# │ `resources/src/common/css/dixlase-tailwind-plugin-sources.css`│
-# │ — a file that core normally auto-generates at runtime by      │
-# │ scanning enabled plugins' `plugin.json`. In this release CI   │
-# │ we do NOT install any plugin (the operator does that later    │
-# │ from the admin panel), so we write an EMPTY stub of that      │
-# │ file in the exact shape the runtime aggregator would produce  │
-# │ on a fresh install with no plugin enabled. This is the same   │
-# │ trick dixlase-core's own `release.yml` uses when building its │
-# │ bundled theme — the resulting CSS is identical to the theme   │
-# │ portion of core's release ZIP.                                │
-# │                                                               │
-# │ Requires:                                                     │
-# │   secrets.CORE_REPO_TOKEN — a PAT with `contents: read` on      │
-# │   `Dixlase/dixlase-core` (needed for the core checkout below; │
-# │   core is private).                                           │
-# └───────────────────────────────────────────────────────────────┘
+# Nothing is built here. The assets are built by whoever cuts the
+# release, in a core checkout whose plugin-source aggregate has been
+# regenerated from every plugin on disk, then committed and signed
+# (docs/release.md). This workflow only checks them and packages them,
+# so it needs no core or plugin checkout and no token for one.
 
 name: Release
 
