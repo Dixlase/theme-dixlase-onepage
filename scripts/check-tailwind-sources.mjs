@@ -211,13 +211,15 @@ function expandSource(source, cssDir) {
  * problems are errors in a release build and warnings otherwise.
  */
 function checkAggregate(css, cssDir) {
-    const importMatch = css.match(new RegExp(`@import\\s+["']([^"']*${AGGREGATE_FILE.replace(/[.-]/g, '\\$&')})["']`));
-    if (!importMatch) {
+    const imported = [...css.matchAll(/@import\s+["']([^"']+)["']/g)]
+        .map((m) => m[1])
+        .find((path) => path.endsWith(`/${AGGREGATE_FILE}`));
+    if (!imported) {
         console.error(`✗ tailwind.css does not @import ${AGGREGATE_FILE}; plugin views would not be scanned.`);
         return 1;
     }
 
-    const path = resolve(cssDir, importMatch[1]);
+    const path = resolve(cssDir, imported);
     console.log(`Plugin sources (${RELEASE ? 'release build' : 'build'}): ${relative(THEME_ROOT, path)}`);
     if (!existsSync(path)) {
         console.error('  ✗ the aggregate does not exist. In the core checkout, run');
