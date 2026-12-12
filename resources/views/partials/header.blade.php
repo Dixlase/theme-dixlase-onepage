@@ -112,7 +112,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             <nav
                 x-ref="desktopNav"
                 class="hidden lg:flex items-center space-x-1 ml-auto"
-                :class="{ '!hidden': forceHamburger }"
+                :class="hiddenWhenHamburger()"
             >
                 @forelse($navigationItems ?? [] as $item)
                     @if(!empty($item['children']))
@@ -138,14 +138,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     class="flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
                                     :aria-expanded="open"
                                     aria-haspopup="true"
-                                    @click="open = !open"
+                                    @click="toggle()"
                                     @focusin="show()"
                                 >
                                     @if(! empty($item['icon_class']))
                                         <i class="{{ $item['icon_class'] }} mr-2"></i>
                                     @endif
                                     {{ $item['label'] ?? '' }}
-                                    <svg class="ml-1 w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="ml-1 w-4 h-4 transition-transform duration-200" :class="chevronClasses()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
                                 </button>
@@ -163,7 +163,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                         <i class="{{ $item['icon_class'] }} mr-2"></i>
                                     @endif
                                     {{ $item['label'] ?? '' }}
-                                    <svg class="ml-1 w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="ml-1 w-4 h-4 transition-transform duration-200" :class="chevronClasses()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
                                 </a>
@@ -182,7 +182,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                 class="absolute right-0 mt-1 {{ $minWidthClass }} max-w-[calc(100vw-1rem)] bg-white dark:bg-gray-800 rounded-lg shadow-xl ring-1 ring-black/5 dark:ring-white/10 z-50"
                                 role="menu"
                                 x-cloak
-                                @click.outside="open = false"
+                                @click.outside="hide()"
                                 @focusout.debounce.150ms="hideIfFocusLeft()"
                             >
                                 <div class="columns-1 {{ $columnsClass }} gap-x-6 p-4">
@@ -251,7 +251,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             </nav>
 
             {{-- Desktop Extras (Auth Buttons + Language Switcher) --}}
-            <div x-ref="navExtras" class="hidden lg:flex items-center" :class="{ '!hidden': forceHamburger }">
+            <div x-ref="navExtras" class="hidden lg:flex items-center" :class="hiddenWhenHamburger()">
                 {{-- User Auth Buttons (provided by a member-accounts plugin) --}}
                 @if(view()->exists('dixlase-users::components.auth-buttons'))
                 <div class="flex items-center ml-4">
@@ -262,9 +262,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
             {{-- Mobile Menu Button --}}
             <button
-                @click="mobileMenuOpen = !mobileMenuOpen"
+                @click="toggleMobileMenu()"
                 class="lg:hidden text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                :class="{ '!flex': forceHamburger }"
+                :class="shownWhenHamburger()"
                 :aria-expanded="mobileMenuOpen"
                 aria-label="Toggle menu"
             >
@@ -303,9 +303,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             x-transition:leave-end="opacity-0 backdrop-blur-none"
             class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm"
             style="top: var(--front-banner-stack-height, {{ $stackHeightFallback }})"
-            :class="{ 'lg:hidden': !forceHamburger }"
+            :class="drawerClasses()"
             x-cloak
-            @click="mobileMenuOpen = false"
+            @click="closeMobileMenu()"
         ></div>
     </template>
 
@@ -325,7 +325,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                  lets the darkened page underneath show through. --}}
             class="fixed right-0 z-[70] w-80 max-w-[85vw] bg-white/70 dark:bg-gray-900/60 backdrop-blur-md shadow-2xl"
             style="top: var(--front-banner-stack-height, {{ $stackHeightFallback }}); height: calc(100% - var(--front-banner-stack-height, {{ $stackHeightFallback }}));"
-            :class="{ 'lg:hidden': !forceHamburger }"
+            :class="drawerClasses()"
             x-cloak
         >
         {{-- ドロワーヘッダー --}}
@@ -336,7 +336,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 <span></span>
             @endif
             <button
-                @click="mobileMenuOpen = false"
+                @click="closeMobileMenu()"
                 class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
                 aria-label="Close menu"
             >
@@ -356,9 +356,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         $isMenuGroup = ($item['source_type'] ?? '') === 'menu_group';
                         $hasParentUrl = !$isMenuGroup && !empty($item['url']) && $item['url'] !== '#';
                     @endphp
-                    <div x-data="{ expanded: false }">
+                    <div x-data="drawerAccordion">
                         <button
-                            @click="expanded = !expanded"
+                            @click="toggle()"
                             class="w-full flex items-center justify-between px-4 py-3 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md"
                             :aria-expanded="expanded"
                         >
@@ -368,7 +368,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                 @endif
                                 {{ $item['label'] ?? '' }}
                             </span>
-                            <svg class="w-5 h-5 transition-transform duration-200" :class="{ 'rotate-180': expanded }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 transition-transform duration-200" :class="chevronClasses()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                             </svg>
                         </button>
@@ -379,7 +379,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     href="{{ $item['url'] }}"
                                     target="{{ $item['target'] ?? '_self' }}"
                                     class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md"
-                                    @click="mobileMenuOpen = false"
+                                    @click="closeMobileMenu()"
                                 >
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
@@ -394,11 +394,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                 @endphp
                                 @if($childIsGroup && $hasGrandchildren)
                                     {{-- 2層目メニューグループ: ネストアコーディオン --}}
-                                    <div x-data="{ subExpanded: false }">
+                                    <div x-data="drawerAccordion">
                                         <button
-                                            @click="subExpanded = !subExpanded"
+                                            @click="toggle()"
                                             class="w-full flex items-center justify-between px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md"
-                                            :aria-expanded="subExpanded"
+                                            :aria-expanded="expanded"
                                         >
                                             <span class="flex items-center gap-2">
                                                 @if(! empty($child['icon_class']))
@@ -406,17 +406,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                                 @endif
                                                 {{ $child['label'] ?? '' }}
                                             </span>
-                                            <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': subExpanded }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <svg class="w-4 h-4 transition-transform duration-200" :class="chevronClasses()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                             </svg>
                                         </button>
-                                        <div x-show="subExpanded" x-collapse class="pl-4 space-y-1">
+                                        <div x-show="expanded" x-collapse class="pl-4 space-y-1">
                                             @foreach($child['children'] as $grandchild)
                                                 <a
                                                     href="{{ $grandchild['url'] ?? '#' }}"
                                                     target="{{ $grandchild['target'] ?? '_self' }}"
                                                     class="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-md"
-                                                    @click="mobileMenuOpen = false"
+                                                    @click="closeMobileMenu()"
                                                 >
                                                     @if(! empty($grandchild['icon_class']))
                                                         <i class="{{ $grandchild['icon_class'] }} fa-fw shrink-0 text-sm"></i>
@@ -432,7 +432,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                         href="{{ $child['url'] ?? '#' }}"
                                         target="{{ $child['target'] ?? '_self' }}"
                                         class="flex items-center gap-2 px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-md"
-                                        @click="mobileMenuOpen = false"
+                                        @click="closeMobileMenu()"
                                     >
                                         @if(! empty($child['icon_class']))
                                             <i class="{{ $child['icon_class'] }} fa-fw shrink-0 text-sm"></i>
@@ -449,7 +449,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         href="{{ $item['url'] ?? '#' }}"
                         target="{{ $item['target'] ?? '_self' }}"
                         class="flex items-center gap-2 px-4 py-3 text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-md"
-                        @click="mobileMenuOpen = false"
+                        @click="closeMobileMenu()"
                     >
                         @if(! empty($item['icon_class']))
                             <i class="{{ $item['icon_class'] }} fa-fw shrink-0 text-sm"></i>

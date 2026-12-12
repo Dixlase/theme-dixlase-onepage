@@ -77,6 +77,11 @@ window.appearanceTheme = function (defaultValue, toggleEnabled = false) {
             return defaultValue;
         },
 
+        // Classes for <html>: `:class="rootClasses()"`
+        rootClasses() {
+            return this.isDark ? 'dark' : 'light';
+        },
+
         applyTheme() {
             this.isDark = this.theme === '2' ||
                 (this.theme === '0' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -323,6 +328,31 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
+        toggleMobileMenu() {
+            this.mobileMenuOpen = ! this.mobileMenuOpen;
+        },
+
+        closeMobileMenu() {
+            this.mobileMenuOpen = false;
+        },
+
+        // The desktop navigation and its extras give way to the hamburger.
+        hiddenWhenHamburger() {
+            return this.forceHamburger ? '!hidden' : '';
+        },
+
+        // The hamburger button shows on desktop too once the navigation
+        // does not fit.
+        shownWhenHamburger() {
+            return this.forceHamburger ? '!flex' : '';
+        },
+
+        // The drawer and its backdrop are mobile-only unless the hamburger
+        // has taken over on desktop.
+        drawerClasses() {
+            return this.forceHamburger ? '' : 'lg:hidden';
+        },
+
         destroy() {
             if (this.resizeObserver) this.resizeObserver.disconnect();
             clearTimeout(this.debounceTimer);
@@ -361,6 +391,10 @@ document.addEventListener('alpine:init', () => {
             this.open = ! this.open;
         },
 
+        chevronClasses() {
+            return this.open ? 'rotate-180' : '';
+        },
+
         // Keyboard users tabbing out of the panel close it.
         hideIfFocusLeft() {
             const panel = this.$refs.panel;
@@ -386,6 +420,20 @@ document.addEventListener('alpine:init', () => {
                 // Overflows on the right: a positive right offset moves it left.
                 panel.style.right = `${rect.right - (viewportWidth - DROPDOWN_EDGE_MARGIN)}px`;
             }
+        },
+    }));
+
+    // One group of the mobile drawer, at either level: expands and
+    // collapses its children.
+    window.Alpine.data('drawerAccordion', () => ({
+        expanded: false,
+
+        toggle() {
+            this.expanded = ! this.expanded;
+        },
+
+        chevronClasses() {
+            return this.expanded ? 'rotate-180' : '';
         },
     }));
 
