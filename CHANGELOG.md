@@ -5,6 +5,29 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.3] — 2026-12-13
+
+Version 0.6.3 is named by the maintainer; it collects every change since 0.6.2 (#172, #176, #179,
+#180). It requires core 0.3.2 or later.
+
+### Changed
+
+- The front header, its dropdown menus and drawer (including the drawer's accordion), the
+  appearance toggle and the hero background video run under the strict (CSP) Alpine build. Their
+  directives call methods of registered components instead of holding inline objects, statements
+  and `x-init` logic. Behaviour under the standard build is unchanged (#176, #180).
+- The front stylesheet takes plugin views only from core's plugin-source aggregate instead of a
+  hardcoded list, and the theme no longer names any plugin. `requires.dixlase` is raised to
+  `>=0.3.2`, the first core whose aggregate leaves plugin admin views out (#179).
+- The front-end stylesheets are rebuilt for this release against core 0.3.2.
+
+### Development
+
+- `npm run build:release` stops when core's aggregate is missing, was not generated from every
+  plugin on disk, lists no plugin, or still scans plugin admin views. The release procedure in
+  `docs/release.md` regenerates it with `--from-disk` first (#179).
+- The test matrix runs once per push instead of twice when a pull request is open (#172).
+
 ## [0.6.2] — 2026-12-07
 
 ### Added
