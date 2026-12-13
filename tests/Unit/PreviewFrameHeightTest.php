@@ -31,6 +31,8 @@ class PreviewFrameHeightTest extends TestCase
 {
     private const PARTIAL = 'resources/views/admin/settings/themes/partials/preview.blade.php';
 
+    private const SETTINGS = 'resources/views/admin/settings/themes/settings.blade.php';
+
     private function partial(): string
     {
         $path = dirname(__DIR__, 2).'/'.self::PARTIAL;
@@ -64,11 +66,30 @@ class PreviewFrameHeightTest extends TestCase
     public function test_the_frame_takes_its_height_from_the_chosen_device(): void
     {
         $this->assertStringContainsString(
-            'previewDevice ===',
+            ':style="previewFrameStyle()"',
             $this->partial(),
+            'The frame is sized by previewFrameStyle() on the editor.'
+        );
+
+        $settings = (string) file_get_contents(dirname(__DIR__, 2).'/'.self::SETTINGS);
+        $method = substr($settings, (int) strpos($settings, 'previewFrameStyle() {'), 400);
+
+        $this->assertStringContainsString(
+            'previewDevice ===',
+            $method,
             'The height has to come from the device the operator picked, so that it does not '
             .'depend on what the page happens to contain — and so that `h-screen` inside the '
             .'frame means one screen, as it does on the real page.'
         );
+    }
+
+    /**
+     * The strict Alpine build refuses any directive on an iframe and stops
+     * starting the page there (#177).
+     */
+    public function test_the_frame_itself_carries_no_alpine_directive(): void
+    {
+        $this->assertSame(1, preg_match('/<iframe\b[^>]*>/s', $this->partial(), $match));
+        $this->assertDoesNotMatchRegularExpression('/\s(?::|@|x-)[a-z]/i', $match[0]);
     }
 }

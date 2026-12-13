@@ -12,7 +12,7 @@
     "src": "node_modules/@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2"
   },
   "resources/src/front/css/tailwind.css": {
-    "file": "css/tailwind-CfIv2ZUb.css",
+    "file": "css/tailwind-CZpYo0Y9.css",
     "name": "tailwind",
     "names": [
       "tailwind.css"
@@ -21,7 +21,7 @@
     "isEntry": true
   },
   "resources/src/front/js/app.js": {
-    "file": "js/app-DNDdTczi.js",
+    "file": "js/app-BfSXzF-w.js",
     "name": "app",
     "src": "resources/src/front/js/app.js",
     "isEntry": true
