@@ -45,7 +45,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @endphp
 
 @section('content')
-<div x-data="themeSettingsEditor()" x-init="init()">
+{{-- Registered with Alpine.data() below, so the strict Alpine build can
+     find it (#177). Alpine calls its init() itself. --}}
+<div x-data="themeSettingsEditor">
     <form id="theme-settings-form" action="{{ route('admin.settings.themes.settings.update') }}" method="POST">
         @csrf
 
@@ -357,6 +359,15 @@ function themeSettingsEditor() {
         get headerMenuEditUrl() { return this.menuEditBaseUrl.replace('__ID__', this.headerMenuId); },
         get footerMenuEditUrl() { return this.menuEditBaseUrl.replace('__ID__', this.footerMenuId); },
 
+        // The preview frame's height: the device preset's, never the
+        // document's (#121). The numbers are the ones the container's device
+        // buttons quote: 375x667, 768x1024, 1440x900.
+        previewFrameStyle() {
+            const height = this.previewDevice === 'mobile' ? 667 : (this.previewDevice === 'tablet' ? 1024 : 900);
+
+            return 'height: ' + height + 'px;';
+        },
+
         init() {
             this.$dispatch('right-sidebar-active');
 
@@ -431,5 +442,12 @@ function themeSettingsEditor() {
         },
     }
 }
+
+// The strict Alpine build (@alpinejs/csp) does not look names up on
+// window, so the editor is registered by name (#177). This script runs
+// before Alpine starts, so the listener is in place for alpine:init.
+document.addEventListener('alpine:init', () => {
+    window.Alpine.data('themeSettingsEditor', themeSettingsEditor);
+});
 </script>
 @endpush
