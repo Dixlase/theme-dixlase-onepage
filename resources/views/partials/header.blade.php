@@ -58,7 +58,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <div x-ref="navContainer" class="w-full h-full px-4 flex justify-between items-center">
         <div class="flex items-center justify-between w-full">
             {{-- Site Logo --}}
-            <div x-ref="logo" class="flex-shrink-0">
+            {{-- The marker goes on the wrapper rather than on the <img>:
+                 it covers the default mark and the site name as well, it
+                 gives the operator a target the size of the logo area, and
+                 a replaced element takes no ::after for the hover badge.
+                 Empty outside the theme settings preview (#186). --}}
+            <div x-ref="logo" class="flex-shrink-0"{{ dls_onepage_edit_mark('header_logo_id') }}>
                 <a href="{{ url('/') }}" class="flex items-center space-x-3 group" aria-label="Home">
                     @if(!empty($themeSettings->headerLogoPath))
                         {{-- テーマ設定のロゴ画像。ダークモード用ロゴが別途

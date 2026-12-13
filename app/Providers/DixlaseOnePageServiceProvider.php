@@ -58,6 +58,20 @@ class DixlaseOnePageServiceProvider extends ServiceProvider
     public const PREVIEW_SETTINGS = 'dls_onepage.preview_settings';
 
     /**
+     * Container key marking a render as the theme settings preview, where
+     * each editable part of the page carries the name of its setting.
+     *
+     * The frame is the theme's own partials, so the only thing that tells
+     * them apart from the live page is this binding. It is bound by both
+     * preview actions -- the stored-settings `src` and the unsaved-values
+     * POST -- and by nothing else, so the public page never carries a
+     * marker. Core's `CaptchaHelper::isPreviewRender()` is not enough on
+     * its own: the front page editor's preview sets that too, and the
+     * markers belong to this screen's sidebar (#186).
+     */
+    public const PREVIEW_EDIT_MARKS = 'dls_onepage.preview_edit_marks';
+
+    /**
      * Register services.
      */
     public function register(): void

@@ -275,7 +275,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 ])
             </div>
             <div class="max-w-[1488px] mx-auto flex-1 min-h-0 flex items-center justify-center w-full"
-                 style="margin-top: 2vh;">
+                 style="margin-top: 2vh;"{{ dls_onepage_edit_mark('hero_foreground_image_id') }}>
                 <img src="{{ asset('storage/' . $heroForegroundPath) }}"
                      alt=""
                      class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl">

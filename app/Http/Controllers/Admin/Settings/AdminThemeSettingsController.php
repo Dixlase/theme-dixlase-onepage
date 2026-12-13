@@ -385,6 +385,26 @@ class AdminThemeSettingsController extends AdminLoggedInController
     }
 
     /**
+     * Declare this render the theme settings preview, so the editable parts
+     * of the page carry the name of their setting.
+     *
+     * The frame renders the theme's own partials, which is the whole point
+     * of #80 -- and it means a partial cannot otherwise tell this render
+     * from the live page. `dls_onepage_edit_mark()` reads this binding and
+     * emits `data-dls-edit="<setting>"`; the frame posts that name to this
+     * screen when the operator clicks, and the sidebar opens the field.
+     *
+     * Bound by both preview actions and by nothing else, so the public page
+     * never carries a marker. Core's preview-render attribute is not a
+     * substitute: the front page editor's preview sets it too, and its
+     * frame has no sidebar to open (#186).
+     */
+    private function declarePreviewEditing(): void
+    {
+        app()->instance(DixlaseOnePageServiceProvider::PREVIEW_EDIT_MARKS, true);
+    }
+
+    /**
      * Render the preview frame with the settings currently stored.
      *
      * This is the `src` of the preview iframe, so the first paint needs no
@@ -398,6 +418,7 @@ class AdminThemeSettingsController extends AdminLoggedInController
     {
         $this->permitAdminFraming();
         $this->declarePreviewRender();
+        $this->declarePreviewEditing();
 
         return view('themes::admin.preview-frame', $this->previewFrameParams());
     }
@@ -423,6 +444,7 @@ class AdminThemeSettingsController extends AdminLoggedInController
     {
         $this->permitAdminFraming();
         $this->declarePreviewRender();
+        $this->declarePreviewEditing();
 
         $valid = Validator::make($request->all(), (new UpdateThemeSettingsRequest())->rules())->valid();
 

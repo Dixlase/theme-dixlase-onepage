@@ -457,17 +457,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">{{ __('themes::admin.settings.hero.height.help') }}</p>
     </x-admin.theme-preview-sidebar-section>
 
-    {{-- ===== Hero Text (title / sub-title — also editable inline in the preview) ===== --}}
+    {{-- ===== Hero Text (title / sub-title) =====
+         The ids are the handles click-to-edit focuses: the marker in the
+         hero carries the setting's name, and the listener in
+         partials/preview.blade.php looks the field up by that name (#186). --}}
     <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.hero.edit_title')" icon="fas fa-heading" :open="true">
         <div class="space-y-3">
             <div>
                 <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.main_title') }}</label>
-                <textarea x-model="heroMainTitle" rows="2"
+                <textarea id="hero_main_title" x-model="heroMainTitle" rows="2"
                     class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500 resize-none"></textarea>
             </div>
             <div>
                 <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.sub_title') }}</label>
-                <textarea x-model="heroSubTitle" rows="3"
+                <textarea id="hero_sub_title" x-model="heroSubTitle" rows="3"
                     class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500 resize-none"></textarea>
             </div>
             <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('themes::admin.settings.hero.edit_help') }}</p>
@@ -820,7 +823,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.plugins.inquiry.title')" icon="fas fa-envelope">
         <input type="hidden" name="show_inquiry_form" :value="showInquiryForm">
         <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" @change="showInquiryForm = $el.checked ? '1' : '0'"
+            <input type="checkbox" id="show_inquiry_form_toggle"
+                @change="showInquiryForm = $el.checked ? '1' : '0'"
                 :checked="showInquiryForm === '1'"
                 class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700">
             <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('themes::admin.settings.plugins.inquiry.enable') }}</span>

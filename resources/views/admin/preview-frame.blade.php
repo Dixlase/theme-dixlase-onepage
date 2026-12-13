@@ -118,9 +118,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @endif
 
 @unless($bareContent ?? false)
-{{-- Contact Form Section --}}
+{{-- Contact Form Section.
+
+     The wrapper exists for the marker: the section itself is the plugin's
+     HTML, so the theme has no tag of its own to mark. It carries no classes
+     and changes no layout, and the marker it holds is empty outside the
+     theme settings preview (#186). --}}
 @if(($themeSettings->show_inquiry_form ?? '0') === '1' && function_exists('dls_inquiry_section'))
-    {!! dls_inquiry_section() !!}
+    <div{{ dls_onepage_edit_mark('show_inquiry_form') }}>{!! dls_inquiry_section() !!}</div>
 @endif
 @endunless
 @endsection
@@ -214,3 +219,58 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 })();
 </script>
 @endpush
+
+{{-- Click-to-edit: tell the settings screen which setting was clicked.
+
+     One delegated listener for the whole document, in the capture phase so
+     it runs before anything in the page, and it cancels the event: the
+     header logo sits inside a link to the home page, and letting that
+     through would navigate the frame away from the preview.
+
+     `closest()` is what makes the marker work on a wrapper -- a click on
+     the logo image, or on the site name beside it, finds the marked div
+     above it.
+
+     Only the settings preview pushes this block, so the front page
+     editor's frame carries neither the markers nor this script. The frame
+     is re-navigated on every change the operator makes, so there is no
+     listener to re-install: each load brings its own (#186). --}}
+@if(dls_onepage_preview_editing())
+@push('scripts')
+<script @cspNonce>
+(function () {
+    if (window.parent === window) {
+        return;
+    }
+
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+
+        if (!target || typeof target.closest !== 'function') {
+            return;
+        }
+
+        var marked = target.closest('[data-dls-edit]');
+
+        if (!marked) {
+            return;
+        }
+
+        var field = marked.getAttribute('data-dls-edit');
+
+        if (!field) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        window.parent.postMessage(
+            { type: 'dixlase-preview-edit', field: field },
+            window.location.origin
+        );
+    }, true);
+})();
+</script>
+@endpush
+@endif

@@ -17,13 +17,13 @@
      are left off entirely -- so nothing competes for the declaration, and
      a site in default mode renders exactly the markup it always did (#169). --}}
 <h1 class="font-heading-hero text-2xl md:text-6xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight {{ ($heroMainTitleColorClass ?? '') ?: 'text-gray-900 dark:text-white' }} whitespace-pre-line"
-    style="text-wrap: balance;">
+    style="text-wrap: balance;"{{ dls_onepage_edit_mark('hero_main_title') }}>
     {{ $heroMainTitle }}
 </h1>
 
 @if($heroSubTitle)
     <p class="text-base md:text-lg {{ ($heroSubTitleColorClass ?? '') ?: 'text-gray-600 dark:text-gray-300' }} mb-6 md:mb-8 max-w-2xl mx-auto whitespace-pre-line"
-       style="text-wrap: balance;">
+       style="text-wrap: balance;"{{ dls_onepage_edit_mark('hero_sub_title') }}>
         {{ $heroSubTitle }}
     </p>
 @endif

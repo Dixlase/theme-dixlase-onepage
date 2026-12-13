@@ -63,6 +63,61 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         }
     </style>
 
+    @if(dls_onepage_preview_editing())
+    {{-- Click-to-edit (#186): how the parts that carry a setting's name look,
+         and the one thing that has to be undone for them.
+
+         The rule above disables every interactive element in the frame, and
+         the header logo is a link, so a click on it would be swallowed
+         along with the rest. The marked elements -- and everything inside
+         them, since the marker sits on a wrapper -- take their pointer
+         events back. Nothing navigates: the in-frame listener cancels the
+         event before the browser follows the link. --}}
+    <style @cspNonce>
+        [data-dls-edit], [data-dls-edit] * {
+            pointer-events: auto !important;
+            cursor: pointer !important;
+        }
+
+        /* `position: relative` is what lets the badge sit in the corner. It
+           offsets nothing and creates no stacking context on its own, so the
+           frame still shows the page the visitor gets. */
+        [data-dls-edit] {
+            position: relative;
+            outline: 2px dashed transparent;
+            outline-offset: 4px;
+            transition: outline-color 120ms ease-out;
+        }
+
+        [data-dls-edit]:hover {
+            outline-color: rgb(59 130 246);
+        }
+
+        /* A pencil, as the hand-built preview used to show. It is an ::after
+           on the marked element, which is the other reason the markers go on
+           wrappers rather than on an <img>: a replaced element has no
+           pseudo-elements to put it in. */
+        [data-dls-edit]:hover::after {
+            content: "\270E";
+            position: absolute;
+            top: -0.75rem;
+            right: -0.75rem;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 9999px;
+            background-color: rgb(59 130 246);
+            color: #fff;
+            font-size: 0.8rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+    </style>
+    @endif
+
 </head>
 <body
     class="text-gray-900 dark:text-gray-100 {{ ($bareContent ?? false) ? '' : 'bg-gray-50 dark:bg-gray-900 flex flex-col min-h-screen' }}"
