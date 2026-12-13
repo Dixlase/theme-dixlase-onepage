@@ -475,7 +475,7 @@ class AdminThemeSettingsController extends AdminLoggedInController
 
         $rawContent = $contentService->getContent($frontPage, $locale);
         $renderedContent = $rawContent
-            ? shortcode_parse($this->renderFrontContent($frontPage, $rawContent))
+            ? $this->renderFrontContent($frontPage, $rawContent)
             : '';
 
         // Custom CSS / JS belong to the HTML editor only, matching core's
@@ -501,16 +501,22 @@ class AdminThemeSettingsController extends AdminLoggedInController
     }
 
     /**
-     * Turn stored front page content into HTML, by editor type.
+     * Turn stored front page content into HTML, by editor type, shortcodes included.
+     *
+     * Markdown goes through core's content renderer, as the public page
+     * does (resources/views/index.blade.php): it drops javascript: links and
+     * applies core's Markdown extensions. That renderer runs
+     * shortcode_parse() itself, so each branch parses shortcodes once.
      */
     private function renderFrontContent(\App\Models\FrontPage $frontPage, string $rawContent): string
     {
         return match ($frontPage->editor_type) {
-            \App\Enums\ContentEditorType::GUI => app(\App\Services\Editor\EditorManager::class)
-                ->renderContent('gui', $rawContent),
-            \App\Enums\ContentEditorType::MARKDOWN => (string) \Illuminate\Support\Str::markdown($rawContent),
-            \App\Enums\ContentEditorType::BLADE => \Illuminate\Support\Facades\Blade::render($rawContent),
-            default => $rawContent,
+            \App\Enums\ContentEditorType::GUI => shortcode_parse(app(\App\Services\Editor\EditorManager::class)
+                ->renderContent('gui', $rawContent)),
+            \App\Enums\ContentEditorType::MARKDOWN => app(\App\Services\ContentPreviewService::class)
+                ->render($rawContent, \App\Enums\ContentEditorType::MARKDOWN),
+            \App\Enums\ContentEditorType::BLADE => shortcode_parse(\Illuminate\Support\Facades\Blade::render($rawContent)),
+            default => shortcode_parse($rawContent),
         };
     }
 
