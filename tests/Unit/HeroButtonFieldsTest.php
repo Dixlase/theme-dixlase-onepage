@@ -81,13 +81,13 @@ class HeroButtonFieldsTest extends TestCase
     }
 
     #[DataProvider('heroButtonFields')]
-    public function test_the_visible_input_does_not_post_the_value_a_second_time(string $field): void
+    public function test_the_visible_input_does_not_post_the_value_a_second_time(string $field, string $property): void
     {
         $this->assertStringNotContainsString(
             'name="'.$field.'"',
             $this->contents(self::SIDEBAR),
             "The sidebar's input for {$field} must carry no name: the hidden input in the form "
-            .'already posts it, and two inputs with one name post the value twice.'
+            ."already posts it from {$property}, and two inputs with one name post the value twice."
         );
     }
 
@@ -103,12 +103,13 @@ class HeroButtonFieldsTest extends TestCase
     }
 
     #[DataProvider('heroButtonFields')]
-    public function test_the_field_is_validated(string $field): void
+    public function test_the_field_is_validated(string $field, string $property): void
     {
         $this->assertStringContainsString(
             "'".$field."'",
             $this->contents(self::RULES),
-            "{$field} has no validation rule, so it would be stripped from the request."
+            "{$field} has no validation rule, so whatever {$property} holds would be stripped "
+            .'from the request on save.'
         );
     }
 }
