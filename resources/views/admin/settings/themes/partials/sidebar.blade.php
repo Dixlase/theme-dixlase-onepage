@@ -781,7 +781,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         />
     </x-admin.theme-preview-sidebar-section>
 
-    {{-- ===== Hero Buttons (visibility + target) ===== --}}
+    {{-- ===== Hero Buttons (label / URL / visibility / target) =====
+         The label and the URL are posted by the hidden inputs in
+         settings.blade.php, which read the same Alpine state, so these
+         inputs carry no name of their own -- a second input with the
+         same name would post the value twice (#191).
+
+         The ids are the handles click-to-edit focuses, the same contract
+         the hero-text section follows (#186). --}}
     <x-admin.theme-preview-sidebar-section :title="__('themes::admin.settings.hero.buttons.title')" icon="fas fa-mouse-pointer">
         <label class="flex items-center gap-2 cursor-pointer">
             <input type="checkbox"
@@ -790,13 +797,33 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700">
             <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('themes::admin.settings.hero.buttons.primary_enable') }}</span>
         </label>
-        <div class="ml-6 mt-1 mb-3" x-show="heroButtonEnabled === '1'">
-            <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.buttons.primary_target') }}</label>
-            <select x-model="heroButtonTarget"
-                class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500">
-                <option value="_self">{{ __('themes::admin.settings.hero.buttons.target_self') }}</option>
-                <option value="_blank">{{ __('themes::admin.settings.hero.buttons.target_blank') }}</option>
-            </select>
+        <div class="ml-6 mt-1 mb-3 space-y-2" x-show="heroButtonEnabled === '1'">
+            <div>
+                <label for="hero_button_text" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.button_text') }}</label>
+                <input type="text"
+                       id="hero_button_text"
+                       x-model="heroButtonText"
+                       maxlength="100"
+                       class="input-common input-full">
+                <x-form-error :messages="$errors->get('hero_button_text')" />
+            </div>
+            <div>
+                <label for="hero_button_link" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.button_link') }}</label>
+                <input type="text"
+                       id="hero_button_link"
+                       x-model="heroButtonLink"
+                       maxlength="500"
+                       class="input-common input-full">
+                <x-form-error :messages="$errors->get('hero_button_link')" />
+            </div>
+            <div>
+                <label for="hero_button_target" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.buttons.primary_target') }}</label>
+                <select id="hero_button_target" x-model="heroButtonTarget"
+                    class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="_self">{{ __('themes::admin.settings.hero.buttons.target_self') }}</option>
+                    <option value="_blank">{{ __('themes::admin.settings.hero.buttons.target_blank') }}</option>
+                </select>
+            </div>
         </div>
 
         <label class="flex items-center gap-2 cursor-pointer mt-2">
@@ -806,13 +833,33 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 class="rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 dark:bg-gray-700">
             <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('themes::admin.settings.hero.buttons.secondary_enable') }}</span>
         </label>
-        <div class="ml-6 mt-1 mb-2" x-show="heroButtonSecondaryEnabled === '1'">
-            <label class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.buttons.secondary_target') }}</label>
-            <select x-model="heroButtonSecondaryTarget"
-                class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500">
-                <option value="_self">{{ __('themes::admin.settings.hero.buttons.target_self') }}</option>
-                <option value="_blank">{{ __('themes::admin.settings.hero.buttons.target_blank') }}</option>
-            </select>
+        <div class="ml-6 mt-1 mb-2 space-y-2" x-show="heroButtonSecondaryEnabled === '1'">
+            <div>
+                <label for="hero_button_secondary_text" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.button_secondary_text') }}</label>
+                <input type="text"
+                       id="hero_button_secondary_text"
+                       x-model="heroButtonSecondaryText"
+                       maxlength="100"
+                       class="input-common input-full">
+                <x-form-error :messages="$errors->get('hero_button_secondary_text')" />
+            </div>
+            <div>
+                <label for="hero_button_secondary_link" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.button_secondary_link') }}</label>
+                <input type="text"
+                       id="hero_button_secondary_link"
+                       x-model="heroButtonSecondaryLink"
+                       maxlength="500"
+                       class="input-common input-full">
+                <x-form-error :messages="$errors->get('hero_button_secondary_link')" />
+            </div>
+            <div>
+                <label for="hero_button_secondary_target" class="block text-xs text-gray-600 dark:text-gray-400 mb-1">{{ __('themes::admin.settings.hero.buttons.secondary_target') }}</label>
+                <select id="hero_button_secondary_target" x-model="heroButtonSecondaryTarget"
+                    class="w-full text-sm rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500">
+                    <option value="_self">{{ __('themes::admin.settings.hero.buttons.target_self') }}</option>
+                    <option value="_blank">{{ __('themes::admin.settings.hero.buttons.target_blank') }}</option>
+                </select>
+            </div>
         </div>
 
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">{{ __('themes::admin.settings.hero.buttons.help') }}</p>

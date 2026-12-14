@@ -152,9 +152,10 @@ class PreviewEditMarksTest extends TestCase
 
     public function test_the_hero_buttons_are_not_marked(): void
     {
-        // Their label and URL have no input in the sidebar at all, so there
-        // is nothing for a click to open yet. Marking them would highlight
-        // a part that does nothing.
+        // #191 gave their label and URL an input, so a click would now have
+        // somewhere to go, but marking them is a change to the preview and
+        // belongs to its own issue -- this holds the current state still
+        // rather than claiming the buttons should never be marked.
         $this->previewing();
 
         $markup = (string) view('themes::partials.hero.text-block', $this->heroTextBlockData())->render();
