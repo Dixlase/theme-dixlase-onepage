@@ -242,5 +242,128 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             render();
         }, 0);
     });
+
+    // --- click-to-edit ------------------------------------------------
+    // The frame posts the name of the setting behind the part the operator
+    // clicked (#186); this takes them to its field in the right column.
+    //
+    // A field that is not listed here is ignored, so a marker added to a
+    // partial before its entry exists does nothing rather than throwing.
+    // The media ids open the very picker the sidebar's own button opens;
+    // everything else is scrolled to and focused.
+    var EDIT_TARGETS = {
+        header_logo_id: { picker: 'original' },
+        hero_foreground_image_id: { picker: 'hero' },
+        hero_main_title: { field: 'hero_main_title' },
+        hero_sub_title: { field: 'hero_sub_title' },
+        footer_copyright: { field: 'footer_copyright' },
+        show_inquiry_form: { field: 'show_inquiry_form_toggle' }
+    };
+
+    // Alpine's merged scope for an element. A sidebar section's `open` and
+    // the admin layout's `rightSidebarCollapsed` are both in it, each owned
+    // by the component that declares it, and a write through the proxy
+    // lands on that owner.
+    //
+    // Reaching them this way is what keeps this strict-build-safe: no
+    // expression in an attribute, no state added to the page's data object
+    // for one call, and nothing on the iframe element (#177).
+    function scopeOf(el) {
+        if (!window.Alpine || typeof window.Alpine.$data !== 'function') {
+            return null;
+        }
+
+        try {
+            return window.Alpine.$data(el);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function reveal(el) {
+        var scope = scopeOf(el);
+
+        if (!scope) {
+            return;
+        }
+
+        // The right column can be collapsed, and a field inside it cannot
+        // be focused while it is.
+        if ('rightSidebarCollapsed' in scope) {
+            scope.rightSidebarCollapsed = false;
+        }
+
+        // Each sidebar section is collapsible and keeps its own `open`.
+        if ('open' in scope) {
+            scope.open = true;
+        }
+    }
+
+    function openEdit(field) {
+        var target = EDIT_TARGETS[field];
+
+        if (!target) {
+            return;
+        }
+
+        var el = document.getElementById(target.field || field);
+
+        if (!el) {
+            return;
+        }
+
+        reveal(el);
+
+        // `x-collapse` animates the section open, so the element has no
+        // position to scroll to, and takes no focus, until a few frames
+        // later.
+        window.setTimeout(function () {
+            if (target.picker) {
+                if (typeof window.openMediaSelector === 'function') {
+                    window.openMediaSelector(
+                        field + '_selector',
+                        field,
+                        field + '_preview',
+                        false,
+                        target.picker
+                    );
+                }
+
+                return;
+            }
+
+            if (typeof el.scrollIntoView === 'function') {
+                el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+
+            try {
+                el.focus({ preventScroll: true });
+            } catch (e) {
+                el.focus();
+            }
+        }, 220);
+    }
+
+    window.addEventListener('message', function (event) {
+        // Same origin, and from this frame rather than from any other
+        // window that happens to hold a reference to this one.
+        if (event.origin !== window.location.origin) {
+            return;
+        }
+
+        if (frame.contentWindow && event.source !== frame.contentWindow) {
+            return;
+        }
+
+        if (!event.data || event.data.type !== 'dixlase-preview-edit') {
+            return;
+        }
+
+        if (typeof event.data.field !== 'string') {
+            return;
+        }
+
+        openEdit(event.data.field);
+    });
 })();
 </script>

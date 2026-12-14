@@ -664,3 +664,47 @@ if (! function_exists('dls_onepage_current_site_id')) {
         }
     }
 }
+
+if (! function_exists('dls_onepage_preview_editing')) {
+    /**
+     * Whether this render is the theme settings preview.
+     *
+     * Only that screen marks the editable parts of the page with the name of
+     * the setting behind them, so the operator can click one and be taken to
+     * its field. The live page, and the front page editor's preview, bind
+     * nothing and therefore carry no markers at all (#186).
+     */
+    function dls_onepage_preview_editing(): bool
+    {
+        return app()->bound(
+            \Themes\DixlaseOnePage\App\Providers\DixlaseOnePageServiceProvider::PREVIEW_EDIT_MARKS
+        );
+    }
+}
+
+if (! function_exists('dls_onepage_edit_mark')) {
+    /**
+     * The marker attributes for an editable part of the preview, or nothing.
+     *
+     * Written into a tag as `<h1 ... {{ dls_onepage_edit_mark('hero_main_title') }}>`.
+     * Returns an HtmlString so Blade's `{{ }}` emits the attributes rather
+     * than escaping them; the field name is a literal at every call site and
+     * is escaped here regardless.
+     *
+     * Outside the preview this is an empty string, so the public page's
+     * markup is byte for byte what it was before this existed -- which is
+     * what the tests assert.
+     */
+    function dls_onepage_edit_mark(string $field): \Illuminate\Support\HtmlString
+    {
+        if (! dls_onepage_preview_editing()) {
+            return new \Illuminate\Support\HtmlString('');
+        }
+
+        return new \Illuminate\Support\HtmlString(sprintf(
+            ' data-dls-edit="%s" title="%s"',
+            e($field),
+            e(__('themes::admin.settings.editor.click_to_edit'))
+        ));
+    }
+}
