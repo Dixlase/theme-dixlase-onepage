@@ -34,12 +34,18 @@
      foreground image below. Desktop (sm:flex-row) still centres them
      horizontally within the row via `justify-center`. --}}
 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+    {{-- In the theme settings preview a click goes to the button's label
+         rather than its URL (#193): opening the section reveals both
+         inputs, and the wording is what an operator clicking a button is
+         after. The mark is empty everywhere else, so the public page is
+         unchanged. The frame's listener cancels the click, which these
+         two need more than any other marked part -- they are links. --}}
     @if($heroButtonEnabled && $heroButtonText)
         <a href="{{ $heroButtonLink }}"
            target="{{ $heroButtonTarget }}"
            @if($heroButtonTarget === '_blank') rel="noopener noreferrer" @endif
            class="inline-flex items-center justify-center gap-2 h-11 rounded-xl text-white px-8 py-6 transition-opacity hover:opacity-90"
-           style="background-color: {{ $primaryColor }}">
+           style="background-color: {{ $primaryColor }}"{{ dls_onepage_edit_mark('hero_button_text') }}>
             {{ $heroButtonText }}
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5">
                 <path d="M5 12h14"></path>
@@ -62,7 +68,7 @@
         <a href="{{ $heroButtonSecondaryLink }}"
            target="{{ $heroButtonSecondaryTarget }}"
            @if($heroButtonSecondaryTarget === '_blank') rel="noopener noreferrer" @endif
-           class="hero-btn-secondary inline-flex items-center justify-center gap-2 h-11 rounded-xl px-8 backdrop-blur-sm text-gray-700 dark:text-white py-6 transition-colors">
+           class="hero-btn-secondary inline-flex items-center justify-center gap-2 h-11 rounded-xl px-8 backdrop-blur-sm text-gray-700 dark:text-white py-6 transition-colors"{{ dls_onepage_edit_mark('hero_button_secondary_text') }}>
             {{ $heroButtonSecondaryText }}
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5">
                 <path d="M7 7h10v10"></path>
