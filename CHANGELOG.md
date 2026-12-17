@@ -5,6 +5,21 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.5] — 2026-12-17
+
+Version 0.6.5 is named by the maintainer; it collects every change since 0.6.4 (#195, #199).
+
+### Fixed
+
+- An error page (403, 404, 419) is shown again where the theme's service provider has not run. Since
+  0.6.4 it answered with a server error. Sites where the theme is enabled and loaded were not
+  affected (#199, fixes #198).
+
+### Development
+
+- Vite is updated to 8.3.7 for CVE-2026-140097, which concerns a development server exposed to the
+  network (#195).
+
 ## [0.6.4] — 2026-12-17
 
 Version 0.6.4 is named by the maintainer; it collects every change since 0.6.3 (#181, #183, #188,
