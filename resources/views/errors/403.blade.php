@@ -4,7 +4,7 @@ This file is part of Dixlase OnePage.
 Copyright (C) 2026 exc-D inc. and Dixlase contributors
 https://exc-d.com
 
-Dual-licensed under the GNU General Public License v3 or later, or
+Dual-licensed under the GNU General Public License v3, or
 a commercial license from exc-D inc. See LICENSE for details.
 --}}
 

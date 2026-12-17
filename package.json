@@ -19,7 +19,7 @@
         "cms"
     ],
     "author": "exc-D inc. <info@dixlase.org>",
-    "license": "GPL-3.0",
+    "license": "GPL-3.0-only",
     "dependencies": {
         "@alpinejs/collapse": "^3.13.0",
         "alpinejs": "^3.13.0"

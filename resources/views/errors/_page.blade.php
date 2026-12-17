@@ -5,7 +5,7 @@ Copyright (C) 2026 exc-D inc. and Dixlase contributors
 https://exc-d.com
 
 Dixlase OnePage is dual-licensed. You may use this file under either
-the GNU General Public License v3 or later, or a commercial license
+the GNU General Public License v3, or a commercial license
 agreement obtained from exc-D inc. See LICENSE for details.
 --}}
 
