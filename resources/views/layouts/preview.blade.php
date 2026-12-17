@@ -63,7 +63,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         }
     </style>
 
-    @if(dls_onepage_preview_editing())
+    @if(function_exists('dls_onepage_preview_editing') && dls_onepage_preview_editing())
     {{-- Click-to-edit (#186): how the parts that carry a setting's name look,
          and the one thing that has to be undone for them.
 

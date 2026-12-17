@@ -206,6 +206,21 @@ class PreviewEditMarksTest extends TestCase
         }
     }
 
+    /** The preview layout is shared with previews that plugins render. */
+    public function test_the_preview_layout_does_not_need_the_helper(): void
+    {
+        $source = $this->read(self::PREVIEW_LAYOUT);
+
+        $calls = preg_match_all('/dls_onepage_preview_editing\(\)/', $source);
+        $guarded = preg_match_all(
+            "/function_exists\('dls_onepage_preview_editing'\) && dls_onepage_preview_editing\(\)/",
+            $source,
+        );
+
+        $this->assertGreaterThan(0, $calls);
+        $this->assertSame($calls, $guarded);
+    }
+
     public function test_every_marked_part_is_a_field_the_settings_screen_knows(): void
     {
         $marked = [];
