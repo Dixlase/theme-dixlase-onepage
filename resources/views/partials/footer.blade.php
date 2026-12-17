@@ -222,7 +222,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
          not a heavy rule. --}}
     <div class="border-t border-gray-200 dark:border-gray-800">
         <div class="container mx-auto px-4 pt-8 flex justify-center">
-            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 md:mb-0"{{ dls_onepage_edit_mark('footer_copyright') }}>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 md:mb-0"{{ function_exists('dls_onepage_edit_mark') ? dls_onepage_edit_mark('footer_copyright') : '' }}>
                 {{ $footerCopyright }}
             </p>
         </div>

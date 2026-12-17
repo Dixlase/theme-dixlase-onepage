@@ -62,8 +62,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                  it covers the default mark and the site name as well, it
                  gives the operator a target the size of the logo area, and
                  a replaced element takes no ::after for the hover badge.
-                 Empty outside the theme settings preview (#186). --}}
-            <div x-ref="logo" class="flex-shrink-0"{{ dls_onepage_edit_mark('header_logo_id') }}>
+                 Empty outside the theme settings preview (#186), and where an
+                 error page renders this header without the theme's service
+                 provider, which is what loads the helper. --}}
+            <div x-ref="logo" class="flex-shrink-0"{{ function_exists('dls_onepage_edit_mark') ? dls_onepage_edit_mark('header_logo_id') : '' }}>
                 <a href="{{ url('/') }}" class="flex items-center space-x-3 group" aria-label="Home">
                     @if(!empty($themeSettings->headerLogoPath))
                         {{-- テーマ設定のロゴ画像。ダークモード用ロゴが別途

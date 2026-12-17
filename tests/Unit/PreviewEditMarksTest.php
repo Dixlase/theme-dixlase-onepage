@@ -185,6 +185,27 @@ class PreviewEditMarksTest extends TestCase
         $this->assertStringNotContainsString('data-dls-edit', $markup);
     }
 
+    /**
+     * Core can render the theme's error pages from its views alone, where the
+     * service provider that loads the helpers has not run. The header and the
+     * footer are on every error page, so a bare call there is a 500.
+     */
+    public function test_the_header_and_footer_do_not_need_the_helper(): void
+    {
+        foreach (['header', 'footer'] as $partial) {
+            $source = $this->read("resources/views/partials/{$partial}.blade.php");
+
+            $calls = preg_match_all("/dls_onepage_edit_mark\('/", $source);
+            $guarded = preg_match_all(
+                "/function_exists\('dls_onepage_edit_mark'\) \? dls_onepage_edit_mark\('/",
+                $source,
+            );
+
+            $this->assertGreaterThan(0, $calls, $partial);
+            $this->assertSame($calls, $guarded, $partial);
+        }
+    }
+
     public function test_every_marked_part_is_a_field_the_settings_screen_knows(): void
     {
         $marked = [];
