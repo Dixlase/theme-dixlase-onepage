@@ -5,6 +5,14 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.6] — 2026-12-18
+
+### Fixed
+
+- A preview that uses the theme's preview layout is shown again where the theme's service provider
+  has not run. 0.6.5 fixed the same fault on error pages but missed this one. Sites where the theme
+  is enabled and loaded were not affected (#203, fixes #202).
+
 ## [0.6.5] — 2026-12-17
 
 Version 0.6.5 is named by the maintainer; it collects every change since 0.6.4 (#195, #199).

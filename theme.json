@@ -3,7 +3,7 @@
     "package": "DixlaseOnePage",
     "package_name": "dixlase/dixlase-onepage",
     "slug": "dixlase-onepage",
-    "version": "0.6.6-dev",
+    "version": "0.6.6",
     "description": {
         "ja": "Dixlase OnePage テーマ。プラグイン連動型のシングルページ/LP用テーマ。",
         "en": "Dixlase OnePage theme. Plugin-driven single page / landing page theme."
@@ -138,8 +138,8 @@
     },
     "files": {
         ".nvmrc": "sha256:08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a",
-        "CHANGELOG.ja.md": "sha256:bd8afd0262dabce0a536b4b99dc52a4493181e281177734ba465b4b68f0b4ad7",
-        "CHANGELOG.md": "sha256:7c8736a3c7100783feb5cb1d8f1e0aa637236241631db8871953d24993168f1c",
+        "CHANGELOG.ja.md": "sha256:2b50970df784ff784944983983c815ac4d3a7063c398412785775cba66195820",
+        "CHANGELOG.md": "sha256:a87b7899ee1ea4e33bda630686245d088ed5f07e06d3a49bd96f82e33894e716",
         "CONTRIBUTING.ja.md": "sha256:e0c5e0620ca0442664b7afc3ffdc845f505c864fa307b0ba3a8d8506a532ec95",
         "CONTRIBUTING.md": "sha256:e1deb6b11f8032b0b450de3116c88bf93fce813484d07d4ac68b5e965c2b64ee",
         "COPYRIGHT-POLICY.ja.md": "sha256:0fd5693910f7d31ed5f591912d476f3626f54035a96d6621a51d5bd73a0c0bd1",
@@ -160,7 +160,7 @@
         "app/Multilingual/DixlaseOnePageSettingsProvider.php": "sha256:f4528c7e53116274d1834e1cf91de4a44c50db9680ee818f1bbd4ab59ef459c5",
         "app/Providers/DixlaseOnePageServiceProvider.php": "sha256:d2a66f46b68a60eb8291d04bc2679aa8d449d2f9b10d958783f171ca3e5894a6",
         "app/Services/DixlaseOnePageAppearanceProvider.php": "sha256:ade37f06182e2a598a4eb76407a62cdf818e07a826cf8b160acbcbf9a988140b",
-        "composer.json": "sha256:4666c765c27f5bf2d8ebde469286738636b1a4533f5ff4c09e77fa39921365b9",
+        "composer.json": "sha256:ab390a9a9e9d299601170a36b087c9d26de4cebaa58e4dbb9cfc3cfe33377156",
         "config/admin.php": "sha256:922953a2303b77d182bd4afec02640c17003686a0c8e7615ed76e32172ccf619",
         "config/admin/navigation.php": "sha256:1b39355c6ee9f963636065e42088428cffea836f4ab43b8274dabbc8eaa1d72b",
         "config/theme.php": "sha256:da99c1d0e53f341d8d57624824eec1bd8944d73144e90c468d4ba5357b1bd050",
@@ -178,10 +178,10 @@
         "lang/ja/theme.php": "sha256:508a826614f5a8289c0ded85ebe832e08fbbb0e6e1362ef2e52348d9ef5fc2ce",
         "lisence-info.json": "sha256:47837f131eba0695bb83ff6fd9c04a614b76292707a34ad9798852a0c5557f67",
         "package-lock.json": "sha256:90eb9636a791f3df6f49894abac33b48e6b77c40918ec3fd68d5eae04c54e431",
-        "package.json": "sha256:4cd1e3c92056dee17f9d4a5262f33bb50228913b3535d9ffa0ae029fa0bdd152",
+        "package.json": "sha256:8ac95a0d8df295e711b21b8956f4ce3e7777b639b9c3f554dd1e8bf529bc5a44",
         "phpunit.xml": "sha256:c4f0a741286fa4034e866fc9417beff3450b89de8501dee432833252f06bee0b",
         "postcss.config.js": "sha256:9412b2d758c8d540555415661b58df2124e4e5077664c5fba9edafd6a72d4d51",
-        "resources/assets/build-inputs.sha256": "sha256:2a79deef8ed817cb70f43e37e7c296dd4edda4e45d25489cde7a322468a1e909",
+        "resources/assets/build-inputs.sha256": "sha256:776b6ee4e3e82ced886f43e6931d951eb39afacc6835288b05421849375530c4",
         "resources/assets/css/style-M0SebmGX.css": "sha256:e780219d3786c085e0063e39fc10b14245717f19872ff0817d279118343c7272",
         "resources/assets/css/tailwind-CWGlvjgz.css": "sha256:88493ea758ea52ca02eb124ecd63695da48d2ea562b912d18d2ec84ddb135c9f",
         "resources/assets/fonts/fa-brands-400.woff2": "sha256:70c632ba73c7ad942141bb2f56994b8eddf0a284c01aab9f21e0cd10021530c4",
@@ -205,7 +205,7 @@
         "resources/views/errors/_page.blade.php": "sha256:4feccd04f1d29cfe6fa4a778f320f7bda9b45089ae9eb8675678030fb822e58b",
         "resources/views/index.blade.php": "sha256:e8eb97bf8d927d549e66a93ed85823f8cb028890c568d29e2eb240d5a79603f7",
         "resources/views/layouts/app.blade.php": "sha256:b1e64d14c7a2d8ef2647f254a9ee98ea18adda57838a1009b5b05be392941f59",
-        "resources/views/layouts/preview.blade.php": "sha256:9c8fe0de9077136d45b710b7ab54ed770df29f8b2f7f93c38ff6e710791e5a74",
+        "resources/views/layouts/preview.blade.php": "sha256:e2d2827148ce1cd02ff1ff4dd49e46bf949b8e47a27b1d0a16f3ef1a4ed76401",
         "resources/views/partials/appearance-float.blade.php": "sha256:451e7c39198890959a86f8da76616d5c6b3a27f1acb4f04d4822c9e3f7b1b123",
         "resources/views/partials/appearance-mode-script.blade.php": "sha256:cd3d08af4bf552b37c2e9bb1a6eb36a6b121ea273a57f3cd888020ce2bdfdec2",
         "resources/views/partials/appearance-toggle.blade.php": "sha256:89a560e2ef56a6691ebd4484627d27f9ea9330a24f720d33321b79502d122c20",
@@ -237,7 +237,7 @@
         "tests/Unit/HeroTextColorTest.php": "sha256:fd060f70003944a798999323338756b40c8d153cab966a95528275190cb55fa0",
         "tests/Unit/LinkSchemeGuardTest.php": "sha256:5a2d092a8a2cf982f3d423f9e47a5a38003ab7a2f4f8932f49201096b696dbab",
         "tests/Unit/PreviewCarrierFormTest.php": "sha256:ba1ce438c9c7a8f92758accaa8f3699c554bd28c68a05648b855fe4813cab12c",
-        "tests/Unit/PreviewEditMarksTest.php": "sha256:3b138a063212cf8dba06d9e3f3c51eed5767b67f1047d823e434c25ff987f039",
+        "tests/Unit/PreviewEditMarksTest.php": "sha256:952d1da65b32de22f50bf1be1971afde8706fef2ab557597a41c288ae80ec377",
         "tests/Unit/PreviewFrameCaptchaTest.php": "sha256:6f008fdd713283d93ad0e5bf5b5d389dd0fefde7857bb2ded8b8087961d816fe",
         "tests/Unit/PreviewFrameCspTest.php": "sha256:fab3078ba73f1b13bca4b2fbb8638765be9a120e22cd32d7ebed2a2c45fe6173",
         "tests/Unit/PreviewFrameHeightTest.php": "sha256:6c5b51e237da61e6a485101bf5c81d774d51462a2ab18bf3373f1fd7d5c85dd8",
@@ -252,6 +252,6 @@
     "signing": {
         "algo": "ed25519",
         "key_id": "dixlase-authority-2026",
-        "signed_at": "2026-12-17T13:14:52+00:00"
+        "signed_at": "2026-12-17T15:13:06+00:00"
     }
 }
