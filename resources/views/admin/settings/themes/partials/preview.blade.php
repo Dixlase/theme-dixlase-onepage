@@ -256,6 +256,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         hero_foreground_image_id: { picker: 'hero' },
         hero_main_title: { field: 'hero_main_title' },
         hero_sub_title: { field: 'hero_sub_title' },
+        hero_button_text: { field: 'hero_button_text' },
+        hero_button_secondary_text: { field: 'hero_button_secondary_text' },
         footer_copyright: { field: 'footer_copyright' },
         show_inquiry_form: { field: 'show_inquiry_form_toggle' }
     };

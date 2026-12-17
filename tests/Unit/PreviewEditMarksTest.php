@@ -150,17 +150,39 @@ class PreviewEditMarksTest extends TestCase
         $this->assertStringContainsString('data-dls-edit="hero_sub_title"', $markup);
     }
 
-    public function test_the_hero_buttons_are_not_marked(): void
+    public function test_the_hero_buttons_are_marked_with_their_label(): void
     {
-        // #191 gave their label and URL an input, so a click would now have
-        // somewhere to go, but marking them is a change to the preview and
-        // belongs to its own issue -- this holds the current state still
-        // rather than claiming the buttons should never be marked.
+        // A click goes to the label, not the URL (#193). Both inputs sit in
+        // the same section, which the listener opens, so the operator sees
+        // the URL too -- and the wording is what a click on a button means.
         $this->previewing();
 
-        $markup = (string) view('themes::partials.hero.text-block', $this->heroTextBlockData())->render();
+        $data = $this->heroTextBlockData();
+        $data['heroButtonSecondaryEnabled'] = true;
+        $data['heroButtonSecondaryText'] = 'More';
+        $data['heroButtonSecondaryLink'] = '/more';
 
-        $this->assertStringNotContainsString('data-dls-edit="hero_button', $markup);
+        $markup = (string) view('themes::partials.hero.text-block', $data)->render();
+
+        $this->assertStringContainsString('data-dls-edit="hero_button_text"', $markup);
+        $this->assertStringContainsString('data-dls-edit="hero_button_secondary_text"', $markup);
+
+        $this->assertStringNotContainsString(
+            'data-dls-edit="hero_button_link"',
+            $markup,
+            'The URL is reached through the section the label opens, not by its own marker.'
+        );
+    }
+
+    public function test_the_hero_buttons_carry_no_marker_on_the_live_page(): void
+    {
+        $data = $this->heroTextBlockData();
+        $data['heroButtonSecondaryEnabled'] = true;
+        $data['heroButtonSecondaryText'] = 'More';
+
+        $markup = (string) view('themes::partials.hero.text-block', $data)->render();
+
+        $this->assertStringNotContainsString('data-dls-edit', $markup);
     }
 
     public function test_every_marked_part_is_a_field_the_settings_screen_knows(): void
