@@ -5,6 +5,36 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.4] — 2026-12-17
+
+Version 0.6.4 is named by the maintainer; it collects every change since 0.6.3 (#181, #183, #188,
+#189, #190, #192, #194). It requires core 0.3.2 or later.
+
+### Added
+
+- Clicking a part of the theme settings preview opens its setting: the header logo, the hero's title,
+  sub-title, foreground image and buttons, the contact section, and the footer copyright. The public
+  page's markup is unchanged (#189, #194).
+- The hero buttons' labels and URLs have input fields in the theme settings again. They were stored
+  and shown, but there was no field to change them (#192).
+
+### Changed
+
+- The theme settings screen runs under the strict (CSP) Alpine build (#181).
+- The front-end stylesheets are rebuilt for this release.
+
+### Fixed
+
+- A change in the theme settings reaches the preview before it is saved. Chrome used to cancel the
+  preview's form submission (#183).
+- The theme settings preview renders a Markdown front page the way the public page does:
+  `javascript:` links are dropped, and `{#id}` / `{.class}` and single line breaks work (#188).
+
+### Development
+
+- The deploy workflow brings the recorded versions in line with the manifests after placing the
+  files (#190).
+
 ## [0.6.3] — 2026-12-13
 
 Version 0.6.3 is named by the maintainer; it collects every change since 0.6.2 (#172, #176, #179,
