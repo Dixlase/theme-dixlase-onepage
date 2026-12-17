@@ -6,7 +6,7 @@ Japanese version: [CONTRIBUTING.ja.md](./CONTRIBUTING.ja.md).
 
 ## Current status (v0.x)
 
-Dixlase as a whole is **not currently accepting external code Pull Requests**. They will reopen once the Dixlase-wide Contributor License Agreement (CLA) clears legal review.
+Dixlase as a whole is **not currently accepting external code Pull Requests**. The Dixlase-wide Contributor License Agreement (CLA) has been through legal review and its terms are close to final, but opening contributions is not conditioned on the CLA alone: they will open once the stability of the core API and the project's operation after the initial release have been assessed (no date is set).
 
 **Welcomed now**
 
@@ -21,7 +21,7 @@ Code snippets in bug reports are welcome as **reference only**; a maintainer wil
 
 ## Why
 
-Dixlase OnePage is dual-licensed (GPL-3.0 + a commercial license from exc-D inc.). The CLA framework that lets exc-D sublicense incoming contributions under both tracks — while contributors retain ownership — is in legal review. Once it lands, contributions will be governed by:
+Dixlase OnePage is dual-licensed (GPL-3.0 + a commercial license from exc-D inc.). The CLA framework that lets exc-D sublicense incoming contributions under both tracks — while contributors retain ownership — has been through legal review and its terms are close to final. Once contributions open, they will be governed by:
 
 - [`CLA.md`](https://github.com/Dixlase/dixlase-core/blob/main/CLA.md) in Core — a single document covering individual and entity signing
 - [`COPYRIGHT-POLICY.md`](https://github.com/Dixlase/dixlase-core/blob/main/COPYRIGHT-POLICY.md) in Core

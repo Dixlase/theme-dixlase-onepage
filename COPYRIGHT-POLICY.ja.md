@@ -31,7 +31,7 @@ Core と共に利用する場合は、Core を AGPL の下で利用する際の 
 
 枠組み稼働後、コントリビューションには Dixlase Contributor License Agreement (CLA) への署名が必要です。CLA は Core リポジトリの [`CLA.md`](https://github.com/Dixlase/dixlase-core/blob/main/CLA.md) に単一ソースとして配置されており、個人・法人いずれの署名区分も 1 本に統合されています。コントリビューターは所有権を保持しつつ、第 1 条のデュアルライセンス方式を支えるに足る権利を CLA によって exc-D に許諾します。
 
-> **現時点の運用方針**: Dixlase OnePage は **現在、外部からの Pull Request を受け付けていません**。CLA 枠組みは、正式法務レビュー完了をもって運用開始します。現在受け付けているコントリビューション(Issue でのバグ報告、機能提案など)については [CONTRIBUTING.ja.md](./CONTRIBUTING.ja.md) をご覧ください。
+> **現時点の運用方針**: Dixlase OnePage は **現在、外部からの Pull Request を受け付けていません**。CLA は法務レビューを経て内容がほぼ確定しており、枠組みはコア API の安定化と初期リリース後の運用状況を見極めた上で運用を開始します（時期は未定です）。現在受け付けているコントリビューション(Issue でのバグ報告、機能提案など)については [CONTRIBUTING.ja.md](./CONTRIBUTING.ja.md) をご覧ください。
 
 ## 4. 法的に効力を有する文書
 

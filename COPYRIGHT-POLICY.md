@@ -31,7 +31,7 @@ Use alongside Core is governed by either Core's Plugin and Theme Exception ([`LI
 
 When the framework activates, contributions will require a signed Dixlase Contributor License Agreement (CLA). The CLA is single-sourced in Core at [`CLA.md`](https://github.com/Dixlase/dixlase-core/blob/main/CLA.md) — a single document covering both individual and entity signing. Contributors retain ownership; the CLA grants exc-D the rights needed to support the dual licensing model in Section 1.
 
-> **Current operating policy.** Dixlase OnePage is **not currently accepting external pull requests**. The CLA framework activates once the formal legal review completes. See [CONTRIBUTING.md](./CONTRIBUTING.md) for what is currently being welcomed (Issue-based bug reports, feature proposals).
+> **Current operating policy.** Dixlase OnePage is **not currently accepting external pull requests**. The CLA has been through legal review and its terms are close to final; the framework activates once the stability of the core API and the project's operation after the initial release have been assessed (no date is set). See [CONTRIBUTING.md](./CONTRIBUTING.md) for what is currently being welcomed (Issue-based bug reports, feature proposals).
 
 ## 4. Operative legal instruments
 

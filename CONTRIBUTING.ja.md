@@ -6,7 +6,7 @@
 
 ## 現在の受付状況 (v0.x)
 
-Dixlase 全体として **現在、外部からのコード Pull Request は受け付けていません**。Dixlase 全体で運用する Contributor License Agreement (CLA) の正式法務レビューが完了次第、再開します。
+Dixlase 全体として **現在、外部からのコード Pull Request は受け付けていません**。Dixlase 全体で運用する Contributor License Agreement (CLA) は法務レビューを経て内容がほぼ確定していますが、受付開始は CLA の確定のみを条件とするものではなく、コア API の安定化と初期リリース後の運用状況を見極めた上で開始します（時期は未定です）。
 
 **現在歓迎しているもの**
 
@@ -21,7 +21,7 @@ Dixlase 全体として **現在、外部からのコード Pull Request は受�
 
 ## 理由
 
-Dixlase OnePage は GPL-3.0 + exc-D inc. の商用ライセンスのデュアルライセンス方式で配布されています。受領コントリビューションを両ライセンスでサブライセンスする権利を exc-D に許諾しつつ、コントリビューターが所有権を保持できる CLA 枠組みが現在法務レビュー中です。稼働後、本テーマへのコントリビューションは以下に従います:
+Dixlase OnePage は GPL-3.0 + exc-D inc. の商用ライセンスのデュアルライセンス方式で配布されています。受領コントリビューションを両ライセンスでサブライセンスする権利を exc-D に許諾しつつ、コントリビューターが所有権を保持できる CLA 枠組みは、法務レビューを経て内容がほぼ確定しています。受付開始後、本テーマへのコントリビューションは以下に従います:
 
 - Core の [`CLA.md`](https://github.com/Dixlase/dixlase-core/blob/main/CLA.md) — 個人・法人の署名区分を 1 本に統合した文書
 - Core の [`COPYRIGHT-POLICY.ja.md`](https://github.com/Dixlase/dixlase-core/blob/main/COPYRIGHT-POLICY.ja.md)
