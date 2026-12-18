@@ -46,7 +46,8 @@ Dixlase OnePage は **デュアルライセンス** で配布されています�
 ## コントリビューションについて
 
 現在、外部からのコード Pull Request は受け付けていません。  
-受付は、コア API の安定化と初期リリース後の運用状況・反響を見極め、法務レビューを経たコントリビューターライセンス契約 (CLA) を用意した上で開始します。  
+受付は、コア API の安定化と初期リリース後の運用状況・反響を見極めた上で開始します（時期は未定です）。  
+コントリビューターライセンス契約 (CLA) は法務レビューを経て内容がほぼ確定しており、契約本文は受付開始の時点で公開します。  
 CLA 確定後、コントリビューションは [Dixlase Copyright Policy](https://github.com/Dixlase/dixlase-core/blob/main/COPYRIGHT-POLICY.md) と Dixlase CLA（詳細は [CONTRIBUTING.ja.md](./CONTRIBUTING.ja.md)）の対象となります。  
 なお、Issue での不具合報告・機能提案は歓迎しています。  
 機能のご提案の際は、[Dixlase の思想](https://dixlase.org/philosophy) をご覧いただき、コアに入れるべき機能か、プラグインとして実現できるかもあわせてご検討いただけると、議論がスムーズです。

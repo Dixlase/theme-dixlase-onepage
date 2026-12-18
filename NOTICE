@@ -19,13 +19,16 @@
     holds only a placeholder. Until the commercial track activates,
     all use is governed by the GPL terms in the LICENSE file.
 
-    Contributions to this theme repository are deferred while the
-    Dixlase-wide Contributor License Agreement is under legal review.
-    See CONTRIBUTING.md for the contributions currently welcomed
-    (Issue-based bug reports, feature proposals, etc.), and see the
-    canonical Dixlase CLA in the Dixlase Core repository for the
-    framework that will govern pull requests once the review is
-    complete.
+    Contributions to this theme repository are deferred for now. The
+    Dixlase-wide Contributor License Agreement has been through legal
+    review and its terms are close to final, but opening external code
+    contributions is not conditioned on the CLA alone: it also waits on
+    the stability of the core API and on how the project operates after
+    the initial release (no date is set). See CONTRIBUTING.md for the
+    contributions currently welcomed (Issue-based bug reports, feature
+    proposals, etc.), and see the canonical Dixlase CLA in the Dixlase
+    Core repository for the framework that will govern pull requests
+    once they open.
 
 =======================================================================
 
