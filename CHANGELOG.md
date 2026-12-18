@@ -5,6 +5,21 @@ All notable changes to the Dixlase OnePage theme are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this theme follows Semantic Versioning.
 
+## [0.6.7] — 2026-12-18
+
+Version 0.6.7 is named by the maintainer; it collects every change since 0.6.6 (#209, #210).
+
+### Changed
+
+- The theme is licensed under the GNU General Public License version 3, without "or later". The
+  source headers and the license fields in the manifests now say `GPL-3.0-only`; the text of
+  `LICENSE` is unchanged (#209).
+
+### Documentation
+
+- NOTICE, the contribution guide, the copyright policy and the README describe the Contributor License
+  Agreement as reviewed, and name what external contributions still wait on (#210).
+
 ## [0.6.6] — 2026-12-18
 
 ### Fixed
