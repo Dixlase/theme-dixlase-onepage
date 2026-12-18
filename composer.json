@@ -2,7 +2,7 @@
     "name": "dixlase/dixlase-onepage",
     "description": "Dixlase OnePage theme - Plugin-driven single page / landing page theme",
     "type": "dixlase-theme",
-    "license": "GPL-3.0-or-later",
+    "license": "GPL-3.0-only",
     "authors": [
         {
             "name": "exc-D inc.",
