@@ -97,15 +97,24 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 {{-- Front Page Body — a plugin's, or core's front page content.
 
-     The spacing is shared by both: top padding mirrors the inquiry section
-     below (`pt-28`) so the hero → body transition gets the same breathing
-     room as the body → inquiry transition — the operator's reference for
-     "the spacing feels right there" (2026-09-18). The hero fills the initial
-     viewport, so this space appears only after the visitor scrolls past the
-     hero, which is the natural moment to signal a section break. `pb-16`
-     stays for the body → next section separation.
+     `pb-16` is shared by both, for the body → next section separation. The
+     top padding is not, and that is the fix for #214.
 
-     What differs is the inner wrapper, and it is the one visible difference
+     Core's content gets `pt-28`, which mirrors the inquiry section below, so
+     the hero → body transition gets the same breathing room as the body →
+     inquiry transition — the operator's reference for "the spacing feels
+     right there" (2026-09-18). Markdown or HTML an operator wrote starts at
+     its first element and has no space of its own, so without this it would
+     begin right under the hero.
+
+     A provider's body gets none. It brings its own layout, and its own
+     spacing with it: the blog's listing, for one, opens with a padding of
+     its own, so `pt-28` landed on top of it and the gap came to over 200px
+     while the settings preview — which never had the class — showed about
+     96px. The preview was the one that read correctly, so the live page
+     follows it rather than the other way round.
+
+     What differs inside is the wrapper, and it is the one visible difference
      between the two kinds of body. Core's content is Markdown or HTML an
      operator wrote, so it gets `max-w-4xl` and the `prose` typographic
      styles. A provider's body brings its own layout — a listing with a
@@ -113,7 +122,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
      must not have `prose` applied over it. It gets the container width and
      nothing else. --}}
 @if($hasProviderBody)
-<section class="front-page-body pt-28 pb-16">
+<section class="front-page-body pb-16">
     <div class="container mx-auto px-4">
         {!! $frontPageBody->html() !!}
     </div>

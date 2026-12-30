@@ -88,6 +88,29 @@ class FrontPageBodyViewTest extends TestCase
         return substr($source, $start, $end - $start);
     }
 
+    /**
+     * The opening tag of the section holding core's own front page content.
+     *
+     * Only the tag: the classes are what this is asked about, and in the
+     * preview they sit inside a Blade expression rather than in a plain
+     * attribute value.
+     */
+    private function coreContentSectionTag(string $relativePath): string
+    {
+        $source = $this->source($relativePath);
+        $start = strpos($source, '<section class="front-content');
+        $this->assertNotFalse(
+            $start,
+            "{$relativePath} must render core's front page content in a section marked "
+            .'`front-content`.'
+        );
+
+        $end = strpos($source, '>', $start);
+        $this->assertNotFalse($end, "{$relativePath}: the front-content section tag is not closed.");
+
+        return substr($source, $start, $end - $start);
+    }
+
     #[DataProvider('bodyBearingViews')]
     public function test_a_provider_body_is_not_wrapped_in_prose(string $relativePath): void
     {
@@ -219,5 +242,39 @@ class FrontPageBodyViewTest extends TestCase
                 .'without it that is a fatal error. Use the theme\'s mirrored constants.'
             );
         }
+    }
+
+    /**
+     * #214. A provider's body brings its own spacing with the layout it
+     * brings, so a top padding from the theme lands on top of padding that
+     * is already there. On a front page showing a blog listing that came to
+     * over 200px between the hero and the first line.
+     */
+    #[DataProvider('bodyBearingViews')]
+    public function test_a_provider_body_gets_no_top_padding_from_the_theme(string $relativePath): void
+    {
+        $this->assertStringNotContainsString(
+            'pt-28',
+            $this->providerBranch($relativePath),
+            "In {$relativePath} a provider's body must not be given a top padding: it brings "
+            .'its own layout, and its own spacing with it, so the theme\'s would be added to '
+            .'space that is already there (#214).'
+        );
+    }
+
+    /**
+     * The other half of #214: core's own content does need the space, and
+     * both views have to give it, or the preview is not showing the page.
+     */
+    #[DataProvider('bodyBearingViews')]
+    public function test_cores_front_page_content_keeps_its_top_padding(string $relativePath): void
+    {
+        $this->assertStringContainsString(
+            'pt-28',
+            $this->coreContentSectionTag($relativePath),
+            "In {$relativePath} core's front page content must keep `pt-28`: Markdown an "
+            .'operator wrote starts at its first element with no space of its own, and the '
+            .'preview has to pad it the way the live page does (#214).'
+        );
     }
 }
