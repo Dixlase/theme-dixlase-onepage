@@ -227,7 +227,9 @@ class UpdateThemeSettingsRequest extends FormRequest
             // No scheme: a relative path, query or fragment. Safe.
             // `//host` is the exception -- it inherits the page scheme and
             // leaves the origin, so it is treated as an absolute link.
-            if (str_starts_with($candidate, '//')) {
+            // Browsers read `\` as `/` in an http(s) URL, so `\\host`,
+            // `/\host` and `\/host` are the same link and are refused too.
+            if (str_starts_with(str_replace('\\', '/', $candidate), '//')) {
                 $fail(__('themes::admin.validation.link_scheme_not_allowed'));
 
                 return;
