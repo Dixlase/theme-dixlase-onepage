@@ -75,6 +75,12 @@ class LinkSchemeGuardTest extends TestCase
             'data uri' => ['data:text/html,<script>alert(1)</script>'],
             'vbscript' => ['vbscript:msgbox(1)'],
             'protocol relative' => ['//evil.example.com'],
+            // Browsers read a backslash as a slash in an http(s) URL, so each
+            // of these is the same protocol-relative link.
+            'two backslashes' => ['\\\\evil.example.com'],
+            'slash then backslash' => ['/\\evil.example.com'],
+            'backslash then slash' => ['\\/evil.example.com'],
+            'backslashes after whitespace' => [" \t\\\\evil.example.com"],
         ];
     }
 
@@ -100,6 +106,8 @@ class LinkSchemeGuardTest extends TestCase
             'mailto' => ['mailto:hello@example.com'],
             'tel' => ['tel:+81312345678'],
             'relative' => ['contact'],
+            // A backslash further in stays on the site.
+            'backslash inside a path' => ['/docs\\guide'],
         ];
     }
 
