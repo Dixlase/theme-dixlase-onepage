@@ -93,6 +93,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
      `prose`, a provider's body gets the container width and no `prose`,
      because it brings its own layout.
 
+     The spacing follows that page too, and until #214 it did not: core's
+     content takes `pt-28` there, a provider's body takes none, and this view
+     gave neither. A preview that pads differently from the page is not
+     showing the page — the whole point of rendering the theme's own
+     partials here. Bare mode keeps `py-0`: that is the front page editor's
+     frame, where the content sits in the editor's own chrome rather than on
+     a front page.
+
      The provider branch carries neither `preview-content-area` nor
      `preview-content-section`. Those ids are the front page editor's
      live-update targets, and they belong to the element holding the content
@@ -107,7 +115,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @else
 {{-- Bare mode keeps the same wrapping classes as the live front so the
      embedding iframe shows the content centered at the same width. --}}
-<section class="front-content {{ ($bareContent ?? false) ? 'py-0' : 'pb-16' }}" id="preview-content-section">
+<section class="front-content {{ ($bareContent ?? false) ? 'py-0' : 'pt-28 pb-16' }}" id="preview-content-section">
     <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto prose prose-lg dark:prose-invert" id="preview-content-area">
             {!! $initialRenderedContent ?? '' !!}
