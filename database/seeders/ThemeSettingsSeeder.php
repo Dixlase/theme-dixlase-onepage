@@ -32,6 +32,7 @@
 namespace Themes\DixlaseOnePage\Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Themes\DixlaseOnePage\App\Models\ThemeSetting;
 
 class ThemeSettingsSeeder extends Seeder
@@ -122,13 +123,24 @@ class ThemeSettingsSeeder extends Seeder
             'heading_font_tracking_content' => '0',
         ];
 
-        foreach ($settings as $name => $value) {
-            ThemeSetting::updateOrCreate(
-                ['name' => $name],
-                ['value' => $value]
-            );
+        // Only names that are not stored yet are written. The seeder runs
+        // again whenever the theme is reinstalled with --force (and when the
+        // admin screen installs an uninstalled copy), so overwriting here
+        // would put every saved setting back to its default (#218). A name
+        // declared after the site was installed is still added.
+        $existing = ThemeSetting::query()
+            ->whereIn('name', array_keys($settings))
+            ->pluck('name')
+            ->all();
+        $missing = array_diff_key($settings, array_flip($existing));
+
+        foreach ($missing as $name => $value) {
+            ThemeSetting::create(['name' => $name, 'value' => $value]);
+            // getValue() may have cached the caller's fallback for a name
+            // that had no row; drop it so the new default is read.
+            Cache::forget(ThemeSetting::CACHE_PREFIX.$name);
         }
 
-        $this->command->info('テーマ設定のデフォルト値を作成しました。');
+        $this->command?->info(sprintf('Theme settings: %d default(s) added, %d kept as saved.', count($missing), count($existing)));
     }
 }
